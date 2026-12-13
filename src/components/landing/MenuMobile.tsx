@@ -61,7 +61,7 @@ export function MenuMobile({
       className="px-page pb-[max(16px,env(safe-area-inset-bottom))]"
     >
       <div className="flex h-14 shrink-0 items-center justify-between border-b border-line md:h-16">
-        <SheetTitle className="text-xl font-bold">{n.nom}</SheetTitle>
+        <SheetTitle className="text-xl font-extrabold">{n.nom}</SheetTitle>
         <SheetDescription className="sr-only">{n.titreMenu}</SheetDescription>
         <SheetClose asChild>
           <Button variant="ghost">
@@ -77,7 +77,7 @@ export function MenuMobile({
               <a
                 href={`${prefixe}${l.href}`}
                 onClick={(e) => allerA(e, l.href)}
-                className="flex h-14 items-center text-xl font-semibold text-ink hover:bg-muted"
+                className="flex h-14 items-center text-xl font-semibold text-ink hover:bg-surface-2"
               >
                 {l.label}
               </a>
@@ -85,7 +85,7 @@ export function MenuMobile({
           ))}
           {config.urlAppli ? (
             <li className="border-b border-line">
-              <a href={config.urlAppli} className="flex h-14 items-center text-xl font-semibold text-ink hover:bg-muted">
+              <a href={config.urlAppli} className="flex h-14 items-center text-xl font-semibold text-ink hover:bg-surface-2">
                 {n.seConnecter}
               </a>
             </li>

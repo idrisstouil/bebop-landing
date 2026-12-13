@@ -27,7 +27,7 @@ function SheetContent({
       <SheetPrimitive.Content
         data-slot="sheet-content"
         className={cn(
-          "fixed z-50 flex flex-col bg-paper shadow-overlay outline-none",
+          "fixed z-50 flex flex-col bg-surface shadow-overlay outline-none",
           side === "top" && "inset-0 h-dvh w-full",
           side === "right" && "inset-y-0 right-0 w-full max-w-sm",
           className,

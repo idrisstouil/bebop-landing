@@ -31,7 +31,7 @@ export function Champ({
       </Label>
       {children}
       {erreur ? (
-        <p id={`${id}-erreur`} className="flex items-start gap-1.5 text-meta font-semibold text-destructive">
+        <p id={`${id}-erreur`} className="flex items-start gap-1.5 text-meta font-semibold text-danger-text">
           <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
           {erreur}
         </p>

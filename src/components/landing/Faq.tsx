@@ -1,3 +1,4 @@
+import { config } from "@content/config";
 import { t } from "@/lib/contenu";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Bientot } from "./Bientot";
@@ -22,13 +23,20 @@ export function Faq() {
           </p>
         </div>
         <div className="col-span-4 md:col-span-8 xl:col-span-8">
-          <Accordion type="multiple" className="rounded-[2px] border border-line bg-paper">
+          <Accordion type="multiple" className="overflow-hidden rounded-feature border border-line bg-surface shadow-card">
             {f.questions.map((q, i) => (
               <AccordionItem key={q.question} value={`q${i}`}>
                 <AccordionTrigger>{q.question}</AccordionTrigger>
                 <AccordionContent>
                   {q.reponse}
                   <Bientot etat={q.etat} />
+                  {q.suite && config.afficherBientot ? (
+                    <>
+                      {" "}
+                      {q.suite.texte}
+                      <Bientot etat={q.suite.etat} />
+                    </>
+                  ) : null}
                 </AccordionContent>
               </AccordionItem>
             ))}

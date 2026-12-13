@@ -1,7 +1,7 @@
-import { config } from "./config";
+import { assistantsExternes } from "./config";
 import type { Etat, Fonction, Module } from "./types";
 
-// Les 14 modules et leurs fonctions. Quand une fonction est livrée, passer son état à "v1".
+// Les 15 modules et leurs fonctions (§ 7). Quand une fonction est livrée, passer son état à "v1".
 const v1 = (texte: string): Fonction => ({ texte, etat: "v1" });
 const bientot = (texte: string): Fonction => ({ texte, etat: "bientot" });
 
@@ -18,6 +18,7 @@ export const modules: Module[] = [
     id: "demandes",
     groupe: "Recevoir les demandes",
     icone: "inbox",
+    teinte: "ciel",
     nom: "Site et demandes entrantes",
     benefice: "Toutes vos demandes arrivent au même endroit, quelle que soit leur origine, sans recopier un numéro.",
     fonctions: [
@@ -35,6 +36,7 @@ export const modules: Module[] = [
     id: "affaires",
     groupe: "Recevoir les demandes",
     icone: "square-kanban",
+    teinte: "bleuet",
     nom: "Suivi des affaires",
     benefice: "Aucune demande oubliée, et chaque matin vous savez qui rappeler, qui relancer et où poser.",
     fonctions: [
@@ -53,6 +55,7 @@ export const modules: Module[] = [
     id: "devis",
     groupe: "Vendre",
     icone: "mic",
+    teinte: "soleil",
     nom: "Devis à la voix",
     benefice: "Le relevé fait sur le chantier devient le devis, sans rien recopier au bureau le soir.",
     fonctions: [
@@ -65,7 +68,8 @@ export const modules: Module[] = [
       v1("PDF à votre logo et à votre couleur, envoyé par e-mail après « Vérifier avant d'envoyer »."),
       v1("« Marquer accepté » : l'affaire passe seule en Chantiers."),
       v1("Version 2 ou deuxième devis (bon, mieux, premium) sur la même affaire."),
-      bientot("Devis par IA : vous dictez ou photographiez un devis fournisseur, l'IA propose les lignes, vous les validez une à une."),
+      v1("Devis brouillon préparé par l'assistant à partir de votre description : vos articles avec leur prix, ou des lignes « À chiffrer ». Il ne choisit jamais la TVA ; vous vérifiez et vous envoyez."),
+      bientot("Photo d'un devis fournisseur : l'IA propose les lignes, vous les validez une à une."),
       bientot("Signature électronique par le client sur son téléphone."),
       bientot("Options à cocher dans un seul devis, coefficient de marge, modèles de devis."),
       bientot("Import de vos tarifs Excel."),
@@ -76,6 +80,7 @@ export const modules: Module[] = [
     id: "showroom",
     groupe: "Vendre",
     icone: "scan-eye",
+    teinte: "prune",
     nom: "Showroom IA",
     benefice: "Votre client voit vos fenêtres sur la photo de sa maison, depuis son canapé, et vous savez ce qu'il a choisi.",
     fonctions: [
@@ -95,6 +100,7 @@ export const modules: Module[] = [
     id: "relances",
     groupe: "Vendre",
     icone: "message-square-text",
+    teinte: "ardoise",
     nom: "Relances et SMS",
     benefice: "Les relances se font sans que vous y pensiez, et toujours avec vos mots validés une fois.",
     fonctions: [
@@ -111,23 +117,32 @@ export const modules: Module[] = [
     id: "chantiers",
     groupe: "Poser et facturer",
     icone: "hard-hat",
+    teinte: "indigo",
     nom: "Chantiers et planning",
-    benefice: "Vous voyez où en est chaque chantier, de la commande à la réception, sans tableau blanc.",
+    benefice: "Chaque pose planifiée, chaque poseur avec sa fiche, la réception signée sur place, sans tableau blanc.",
     fonctions: [
+      v1("Planning des poses : la semaine de l'équipe, jour par jour, sur l'ordinateur et sur le téléphone ; « À planifier » liste les chantiers qui attendent une date."),
+      v1("Une pose : une date, un créneau, un nombre de jours et une équipe ; une double pose est signalée."),
+      v1("Rôle Poseur avec « Mes poses » : adresse, Itinéraire, Appeler, fiche de pose, photos et PV, jamais un montant."),
+      v1("Fiche de pose : matériel, consommables, plans, points d'attention."),
+      v1("Prévenir le client de la date : vous relisez le message et vos consignes, il part par e-mail, ou par SMS depuis votre téléphone."),
+      v1("Rappel la veille de la pose par e-mail, activé une fois par vous, à couper quand vous voulez."),
+      v1("Constat avant travaux, signé sur le téléphone."),
+      v1("PV de réception lu par le client et signé au doigt, rangé en PDF dans le dossier ; réserves avec photos, réglées une à une."),
+      v1("Photos Avant, Pendant et Après travaux, commentées."),
       v1("Tableau Chantiers : À commander (livraison en date ou en semaine, « S14 »), Pose prévue, Posé, Mise en service, Réceptionné avec ou sans réserves."),
-      v1("Photos du chantier prises même sans réseau : elles partent seules au retour du réseau."),
-      v1("« Réserves réglées » en un tapotement."),
-      bientot("Rôle poseur avec « Mes poses » : adresse, consignes, photos, réception signée sur place, jamais aucun montant."),
-      bientot("Planning d'équipe."),
+      bientot("Photos prises sans réseau, envoyées au retour du réseau."),
+      bientot("Synchronisation avec Google Agenda ou Outlook."),
+      bientot("SMS de confirmation et de rappel envoyés pour vous."),
+      bientot("Dossier photos en PDF pour vos dossiers d'aides."),
       bientot("Prise de rendez-vous en ligne pour la visite technique."),
-      bientot("SMS au client la veille de la pose."),
-      bientot("SAV rattaché à l'affaire, contrats d'entretien de pompe à chaleur."),
     ],
   },
   {
     id: "facturation",
     groupe: "Poser et facturer",
     icone: "receipt",
+    teinte: "menthe",
     nom: "Facturation et acomptes",
     benefice: "Du devis signé à la facture de solde sans ressaisir, et sans piège sur l'acompte.",
     fonctions: [
@@ -143,6 +158,7 @@ export const modules: Module[] = [
     id: "aides",
     groupe: "Poser et facturer",
     icone: "hand-coins",
+    teinte: "ardoise",
     nom: "Aides et primes",
     benefice: "Le reste à charge fait signer.",
     fonctions: [
@@ -155,6 +171,7 @@ export const modules: Module[] = [
     id: "documents",
     groupe: "Poser et facturer",
     icone: "shield-check",
+    teinte: "ardoise",
     nom: "Documents de l'entreprise",
     benefice: "Ne jamais envoyer un devis avec une assurance périmée.",
     fonctions: [
@@ -167,6 +184,7 @@ export const modules: Module[] = [
     id: "avis",
     groupe: "Fidéliser",
     icone: "star",
+    teinte: "pomme",
     nom: "Avis et réputation Google",
     benefice: "Chaque chantier fini vous rapporte un avis, sans que vous ayez à y penser.",
     fonctions: [
@@ -185,9 +203,32 @@ export const modules: Module[] = [
     ],
   },
   {
+    id: "sav",
+    groupe: "Fidéliser",
+    icone: "wrench",
+    teinte: "sapin",
+    nom: "SAV et entretien",
+    benefice: "Le souci signalé après la pose arrive rangé sur le bon chantier, et vous voyez ce qui revient.",
+    fonctions: [
+      v1("Un lien et un QR code de votre entreprise, à coller sur vos factures, votre PV, une étiquette sur l'appareil ou votre camion."),
+      v1("Le client décrit son souci et joint ses photos, sans compte à créer."),
+      v1("SAV noté depuis la fiche du chantier, ou « Coller un e-mail » : le texte reçu devient un SAV."),
+      v1("Le bon chantier proposé (« C'est lui ? ») : vous confirmez le rattachement."),
+      v1("Classé en deux touches : Réglage, Casse, Panne ou défaut ; Sous garantie, Hors garantie, À voir. Vous choisissez, l'appli affiche la date de réception."),
+      v1("Suivi : Nouveau, En cours, Réglé ou Sans suite, avec notes et photos."),
+      v1("« Ce qui revient » : les SAV comptés par produit, par fournisseur et par poseur, pour le dirigeant."),
+      v1("Alerte par e-mail à chaque déclaration."),
+      bientot("Contrats d'entretien de pompe à chaleur : date anniversaire, rappel, visite."),
+      bientot("Adresse e-mail dédiée : l'e-mail du client devient un SAV, pièces jointes comprises."),
+      bientot("Messages de suivi au client (« Passage prévu jeudi »), validés à chaque envoi."),
+      bientot("QR propre à chaque chantier, imprimé sur le PV."),
+    ],
+  },
+  {
     id: "visibilite",
     groupe: "Fidéliser",
     icone: "map-pin",
+    teinte: "ardoise",
     nom: "Visibilité Google",
     benefice: "Plus de visibilité locale avec les mêmes clients contents.",
     fonctions: [
@@ -199,6 +240,7 @@ export const modules: Module[] = [
     id: "espace-client",
     groupe: "Fidéliser",
     icone: "user-round",
+    teinte: "ardoise",
     nom: "Espace client",
     benefice: "Moins d'appels « où en est mon chantier ? ».",
     fonctions: [
@@ -210,12 +252,18 @@ export const modules: Module[] = [
     id: "assistant",
     groupe: "Piloter",
     icone: "sparkles",
+    teinte: "violet",
     nom: "Assistant IA et MCP",
     benefice: "Vous posez une question à votre assistant IA, il vous répond avec vos chiffres et prépare le travail ; vous validez.",
     fonctions: [
-      bientot(`${config.nom} relié à votre assistant IA, grâce au protocole MCP : il lit vos affaires, devis, chantiers et avis, et prépare des actions.`),
-      bientot("Il ne voit que ce que votre rôle permet, et rien d'un module que vous n'avez pas pris."),
-      bientot("Ce qui touche un client (devis, relance, réponse à un avis) reste en brouillon jusqu'à votre accord."),
+      v1("Un assistant dans l'appli : l'entrée Assistant sur le téléphone, Ctrl+K sur l'ordinateur, « Demander à l'assistant » sur la fiche et le devis. Vous tapez ou dictez avec le micro du clavier."),
+      v1(`Relié à ${assistantsExternes} grâce au protocole MCP : le dirigeant active les connexions, chacun relie son compte et peut couper la liaison.`),
+      v1("Il lit vos « À faire », affaires, devis, articles, demandes d'avis, planning, chantiers et SAV, et répond avec vos chiffres."),
+      v1("Il prépare des brouillons, que vous confirmez : une demande, une note, un devis sans prix inventé ni TVA choisie, un SAV."),
+      v1("Rien ne part chez un client : pour envoyer, vous ouvrez l'appli et vous validez."),
+      v1("Il ne voit que ce que votre rôle permet, et rien d'un module que vous n'avez pas pris."),
+      v1("Écran « Ce que l'IA peut faire » : ses outils, module par module, et comment relier votre IA."),
+      v1("Conversations gardées 30 jours, effaçables quand vous voulez."),
       bientot("Tableau de bord : devis signés, taux de transformation, demandes par origine, avis."),
       bientot("Résumé et tri des demandes par l'IA : urgence, budget."),
     ],
@@ -224,13 +272,14 @@ export const modules: Module[] = [
     id: "equipe",
     groupe: "Piloter",
     icone: "users",
+    teinte: "rose",
     nom: "Équipe et rôles",
     benefice: "Chacun fait sa part, et vos clients restent chez vous.",
     fonctions: [
       v1("Invitation d'un membre par e-mail, retrait ou changement de rôle à tout moment."),
       v1("Rôles Dirigeant et Bureau : le bureau prépare et envoie, le dirigeant garde les réglages légaux et les messages automatiques."),
       v1("Plusieurs entreprises avec un seul compte, chacune séparée."),
-      bientot("Rôle Poseur : ses poses, ses photos, jamais un montant."),
+      v1("Rôle Poseur : ses poses, sa fiche de pose, ses photos et le PV, jamais un montant."),
       bientot("Changer d'entreprise sans se déconnecter."),
       bientot("Double authentification ; connexion par Google ou Apple."),
     ],

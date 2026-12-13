@@ -9,7 +9,12 @@ export type IconName =
   | "inbox" | "list-checks" | "phone" | "folder-open" | "zap" | "percent" | "send"
   | "clock" | "wrench" | "qr-code" | "bell" | "sun" | "hand" | "wifi-off" | "monitor"
   | "lock" | "user-check" | "users" | "shield" | "leaf" | "message-square-text"
-  | "hard-hat" | "receipt" | "hand-coins" | "user-round" | "map-pin" | "info";
+  | "hard-hat" | "receipt" | "hand-coins" | "user-round" | "map-pin" | "info"
+  | "calendar-days" | "signature" | "camera" | "clipboard-paste" | "tags" | "chart-column" | "calendar-clock";
+
+/** Teintes de l'appli (§ 4.1) : chaque module, chaque étape a la sienne, toujours avec son mot. */
+export type Teinte =
+  | "ciel" | "bleuet" | "violet" | "soleil" | "rose" | "menthe" | "indigo" | "prune" | "pomme" | "sapin" | "ardoise";
 
 export type Fonction = { texte: string; etat: Etat };
 
@@ -17,6 +22,7 @@ export type Module = {
   id: string;
   groupe: string;
   icone: IconName;
+  teinte: Teinte;
   nom: string;
   benefice: string;
   fonctions: Fonction[];
@@ -30,7 +36,13 @@ export type Segment = { texte: string; etat?: Etat };
 
 export type Capture = { src: string; alt: string };
 
-export type Faq = { question: string; reponse: string; etat?: Etat };
+export type Faq = {
+  question: string;
+  reponse: string;
+  etat?: Etat;
+  /** Phrase sur une fonction à venir, montrée seulement avec sa pastille (config.afficherBientot). */
+  suite?: { texte: string; etat: "bientot" };
+};
 
 export type Temoignage = {
   nom: string;
@@ -44,6 +56,7 @@ export type Temoignage = {
 };
 
 export type LigneTarif = {
+  teinte?: Teinte;
   module: Segment[];
   contenu: Segment[];
   comment: string;

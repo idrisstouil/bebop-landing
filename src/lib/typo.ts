@@ -4,7 +4,7 @@ const NBSP = " ";
 export function typo(texte: string): string {
   return (
     texte
-      // Intl.NumberFormat("fr-FR") et copier-coller : espace fine U+202F, absente d'Archivo.
+      // Intl.NumberFormat("fr-FR") et copier-coller : espace fine U+202F, absente de Plus Jakarta Sans.
       .replace(/[  ]/g, NBSP)
       // Avant ? ! : ; (hors adresses du type https://)
       .replace(/ +([?!:;])(?!\/\/)/g, `${NBSP}$1`)

@@ -30,4 +30,10 @@ export const config = {
   } as Editeur,
   photoTerrain: null as string | null, // Photo réelle sous licence pour S10, absente au départ
   showroomComparateur: null as null | { avant: string; apres: string }, // Images avant / après réelles : pas de comparateur
+  // Liaison avec ChatGPT : annoncée seulement après un essai réel consigné sur la recette
+  // (spec du livrable 5). false = la page ne nomme que Claude.
+  chatgptEssaye: false as boolean,
 } as const;
+
+// Nom des IA à relier, écrit partout où les textes disent {assistantsExternes}.
+export const assistantsExternes = config.chatgptEssaye ? "Claude ou ChatGPT" : "Claude";

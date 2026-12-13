@@ -1,6 +1,6 @@
-import { config } from "./config";
+import { assistantsExternes, config } from "./config";
 import { nombreModules } from "./modules";
-import type { Capture, Fait, Faq, LigneTarif } from "./types";
+import type { Capture, Fait, Faq, LigneTarif, Teinte } from "./types";
 
 // Tous les textes de la page. Écrits avec des espaces normales : typo() pose les insécables au rendu.
 // Chaque « Bebop 360 » s'écrit avec ${config.nom}.
@@ -20,9 +20,22 @@ export const captures = {
   vitrineResultatMobile: { src: `${C}vitrine-resultat-mobile.png`, alt: "Visuel avant et après de la façade avec les nouvelles fenêtres, curseur de comparaison et bouton Je veux ce modèle. Visuel indicatif généré par IA, non contractuel." },
   avisFicheDemandePc: { src: `${C}avis-fiche-demande-pc.png`, alt: "Bloc Avis d'un chantier réceptionné : demande envoyée le 05/12, rappels prévus, bouton Montrer le QR." },
   avisQrMobile: { src: `${C}avis-qr-mobile.png`, alt: "QR code plein écran à montrer au client pour qu'il laisse son avis Google." },
-  ficheAffaireJournalPc: { src: `${C}fiche-affaire-journal-pc.png`, alt: "Bas de la fiche d'une affaire sur ordinateur : notes de l'équipe, paiements et journal daté de tout ce qui s'est passé." },
+  ficheAffaireJournalPc: { src: `${C}fiche-affaire-journal-pc.png`, alt: "Fiche d'une affaire sur ordinateur : action du moment, devis et projet à gauche, journal daté de tout ce qui s'est passé à droite." },
   ficheAffaireMobile: { src: `${C}fiche-affaire-mobile.png`, alt: "Fiche d'une affaire sur téléphone : gros boutons Appeler, SMS et Itinéraire, puis l'action du jour." },
 } satisfies Record<string, Capture>;
+
+// Captures attendues (§ 9.2) : pas encore livrées. Tant qu'un fichier manque, la section montre son remplaçant.
+export const capturesAttendues = {
+  chantierPlanningPc: { src: `${C}chantier-planning-pc.png`, alt: "Planning des poses de la semaine : chaque jour, les chantiers avec leur commune, leur créneau et l'équipe de pose." },
+  chantierPvMobile: { src: `${C}chantier-pv-mobile.png`, alt: "PV de réception sur téléphone : le client lit le texte, une réserve est notée avec sa photo, il signe au doigt." },
+  savFichePc: { src: `${C}sav-fiche-pc.png`, alt: "Fiche d'un SAV : le chantier rattaché, le classement Réglage et Sous garantie choisi par l'artisan, les photos envoyées par le client." },
+  savFormulaireMobile: { src: `${C}sav-formulaire-mobile.png`, alt: "Formulaire de déclaration d'un SAV sur téléphone : le client décrit son souci et ajoute ses photos." },
+  assistantChatMobile: { src: `${C}assistant-chat-mobile.png`, alt: "Conversation avec l'assistant sur téléphone : il répond avec les poses de la semaine et propose un SAV à confirmer." },
+  assistantOutilsPc: { src: `${C}assistant-outils-pc.png`, alt: "Écran Ce que l'IA peut faire : les outils de l'assistant module par module, et les étapes pour relier votre IA." },
+} satisfies Record<string, Capture>;
+
+/** Remplaçant « panneau du module » (§ 4.6) : jamais de fausse interface. */
+export type PanneauModule = { icone: Fait["icone"]; teinte: Teinte; titre: string; lignes: string[] };
 
 const editeurNom = config.editeur.raisonSociale ?? nom;
 
@@ -37,7 +50,7 @@ const mentionRgpdPrix = config.emailContact
 export const fr = {
   meta: {
     title: `${nom} : logiciel 360 pour les artisans du bâtiment`,
-    description: "Demandes, devis dictés à la voix, Showroom IA, chantiers et avis Google : un seul outil pour votre entreprise du bâtiment, sur votre téléphone. Vous validez tout.",
+    description: "Demandes, devis dictés à la voix, Showroom IA, planning des poses, avis Google et SAV : un seul outil pour votre entreprise du bâtiment, sur votre téléphone. Vous validez tout.",
     navigateurAdresse: nom,
   },
 
@@ -64,7 +77,6 @@ export const fr = {
     titre: "De l'appel du client à l'avis Google, tout s'enchaîne seul.",
     sousTitre: "Demandes, devis dictés à la voix, showroom sur la photo de la maison, chantiers et avis : un seul outil pour votre entreprise du bâtiment, sur votre téléphone. L'IA prépare, vous validez.",
     fait: "Rien ne part chez vos clients sans votre validation.",
-    faitEtat: "À valider",
     appui: "Pensé pour la camionnette, utilisable au bureau.",
     boutonPrincipal: "Demander une démo",
     boutonSecondaire: "Voir le parcours en 6 étapes",
@@ -75,13 +87,15 @@ export const fr = {
   vedettes: {
     titre: "Toute votre entreprise au même endroit.",
     pastilles: [
-      { icone: "square-kanban", nom: "Suivi des affaires", texte: "Chaque matin, vous savez qui rappeler.", href: "#affaires" },
-      { icone: "mic", nom: "Devis à la voix", texte: "Vous dictez les cotes, le devis est prêt.", href: "#devis" },
-      { icone: "scan-eye", nom: "Showroom IA", texte: "Vos fenêtres sur la photo de sa maison.", href: "#showroom" },
-      { icone: "star", nom: "Avis Google", texte: "Chaque chantier fini rapporte un avis.", href: "#avis" },
-      { icone: "sparkles", nom: "Assistant IA", texte: "Pilotez votre entreprise en lui parlant.", href: "#assistant", etat: "bientot" },
-      { icone: "route", nom: "Le 360 : tout s'enchaîne", texte: "Une seule fiche, du premier appel à l'avis.", href: "#parcours", accent: true },
-    ] as { icone: Fait["icone"] | "route"; nom: string; texte: string; href: string; etat?: "bientot"; accent?: boolean }[],
+      { icone: "square-kanban", teinte: "bleuet", nom: "Suivi des affaires", texte: "Chaque matin, vous savez qui rappeler.", href: "#affaires" },
+      { icone: "mic", teinte: "soleil", nom: "Devis à la voix", texte: "Vous dictez les cotes, le devis est prêt.", href: "#devis" },
+      { icone: "scan-eye", teinte: "prune", nom: "Showroom IA", texte: "Vos fenêtres sur la photo de sa maison.", href: "#showroom" },
+      { icone: "hard-hat", teinte: "indigo", nom: "Chantiers et planning", texte: "Vos poses planifiées, le PV signé sur le téléphone.", href: "#chantiers" },
+      { icone: "star", teinte: "pomme", nom: "Avis Google", texte: "Chaque chantier fini rapporte un avis.", href: "#avis" },
+      { icone: "wrench", teinte: "sapin", nom: "SAV", texte: "Un QR à scanner, le souci arrive sur le bon chantier.", href: "#sav" },
+      { icone: "sparkles", teinte: "violet", nom: "Assistant IA", texte: "Pilotez votre entreprise en lui parlant.", href: "#assistant" },
+      { icone: "route", teinte: "marque", nom: "Le 360 : tout s'enchaîne", texte: "Une seule fiche, du premier appel au SAV.", href: "#parcours" },
+    ] as { icone: Fait["icone"] | "route"; teinte: Teinte | "marque"; nom: string; texte: string; href: string }[],
     lienTous: `Voir les ${nombreModules} modules`,
   },
 
@@ -92,39 +106,45 @@ export const fr = {
     prefixeProduit: `${nom} :`,
     etapes: [
       {
+        teinte: "ciel",
         titre: "La demande arrive.",
         vous: "Rien. Mme Martin remplit le formulaire de votre site à 21 h.",
         produit: "L'affaire est créée, vous recevez l'e-mail, elle reçoit « Je vous rappelle dans la journée ».",
       },
       {
+        teinte: "violet",
         titre: "Vous rappelez, vous passez.",
         vous: "« Joint » après l'appel. À la visite, vous dictez le métrage.",
-        produit: "L'étape avance. Les photos prises dans une cave sans réseau partent au retour du réseau.",
+        produit: "L'étape avance. Le métrage et les photos de la visite sont rangés dans l'affaire.",
       },
       {
+        teinte: "prune",
         titre: "Elle choisit chez elle.",
         vous: "Vous lui envoyez le lien du Showroom.",
         produit: "Elle photographie sa façade, compare blanc et gris anthracite, touche « Je veux ce modèle ». Le visuel arrive dans l'affaire.",
         ia: { prepare: "L'IA prépare le visuel", valide: "Vous envoyez le lien" },
       },
       {
+        teinte: "soleil",
         titre: "Le devis part.",
         vous: "« Vérifier », puis « Envoyer ».",
         produit: "Les lignes du relevé sont déjà là, la TVA à 5,5 % est vérifiée. À J+7 sans réponse, « Relancer » apparaît.",
-        ia: { prepare: "L'IA propose les lignes", etat: "bientot", valide: "Vous validez chaque ligne" },
+        ia: { prepare: "L'assistant prépare le brouillon", valide: "Vous vérifiez prix et TVA" },
       },
       {
-        titre: "Signé, commandé, posé.",
-        vous: "« Marquer accepté », puis « Réceptionné ».",
-        produit: "L'affaire passe en Chantiers. À la réception : « Solde reçu aujourd'hui ? ».",
+        teinte: "indigo",
+        titre: "Signé, planifié, posé.",
+        vous: "« Marquer accepté », puis « Planifier » la pose.",
+        produit: "L'affaire passe en Chantiers, la pose arrive dans « Mes poses » de votre poseur. À la fin, Mme Martin lit le PV et signe au doigt sur le téléphone : « Réceptionné ».",
       },
       {
+        teinte: "pomme",
         titre: "L'avis arrive.",
         vous: "Rien de plus.",
         produit: "Le lendemain à 10 h, Mme Martin reçoit votre lien Google. Rappel à +3 jours. Son avis arrive, vous êtes prévenu, la demande s'arrête.",
         ia: { prepare: "L'IA propose la réponse", etat: "bientot", valide: "Vous validez avant publication" },
       },
-    ] as { titre: string; vous: string; produit: string; ia?: { prepare: string; valide: string; etat?: "bientot" } }[],
+    ] as { teinte: Teinte; titre: string; vous: string; produit: string; ia?: { prepare: string; valide: string; etat?: "bientot" } }[],
     etapeLabel: "Étape",
     legendeFait: "Fait",
     legendeValider: "À valider par vous",
@@ -133,23 +153,25 @@ export const fr = {
 
   assistant: {
     titre: "Pilotez votre entreprise en lui parlant.",
-    titreEtat: "bientot" as const,
-    lead: `Reliez ${nom} à votre assistant IA, grâce au protocole MCP. Il lit vos affaires, vos devis, vos chantiers et vos avis, répond avec vos chiffres et prépare le travail. Vous validez.`,
+    lead: `Posez vos questions à l'assistant de l'appli, au clavier ou avec le micro du téléphone, ou depuis ${assistantsExternes}, relié à ${nom} grâce au protocole MCP. Il lit vos affaires, vos devis, votre planning, vos chantiers et vos SAV, répond avec vos chiffres et prépare des brouillons. Vous validez.`,
     faits: [
-      { icone: "messages-square", titre: "Il répond.", texte: "Qu'est-ce que je pose cette semaine ? Quels devis attendent une réponse ? La réponse tient en dix lignes." },
-      { icone: "file-pen-line", titre: "Il prépare.", texte: "Relances, réponses aux avis, lignes de devis, résumé des demandes : tout arrive en brouillon." },
-      { icone: "shield-check", titre: "Il n'envoie rien seul.", texte: "Ce qui touche un client attend votre accord. Il ne voit que ce que votre rôle permet, et rien d'un module que vous n'avez pas pris." },
+      { icone: "messages-square", titre: "Il répond.", texte: "Qui pose où cette semaine ? Quels devis attendent une réponse ? Quels SAV sont à traiter ? La réponse tient en dix lignes, avec vos chiffres." },
+      { icone: "file-pen-line", titre: "Il prépare, vous confirmez.", texte: "Une demande, une note, un devis sans prix inventé ni TVA choisie à votre place, un SAV : chaque brouillon attend votre accord." },
+      { icone: "shield-check", titre: "Il n'envoie rien seul.", texte: "Pour envoyer quoi que ce soit à un client, vous ouvrez l'appli et vous validez. Il ne voit que ce que votre rôle permet, et rien d'un module que vous n'avez pas pris." },
     ] as Fait[],
+    ouTrouver: "Sur le téléphone, l'entrée Assistant ; sur l'ordinateur, Ctrl+K. L'écran « Ce que l'IA peut faire » liste ses outils, module par module, et vous guide pour relier votre IA.",
     exemplesTitre: "Ce que vous pouvez lui demander",
     exemples: [
       "Quels devis n'ont pas de réponse depuis 7 jours ?",
-      "Qu'est-ce que je pose cette semaine, et à quelle adresse ?",
-      "Quels chantiers sont réceptionnés mais pas encore payés ?",
-      "Prépare la relance de Mme Martin pour son devis de fenêtres.",
-      "Combien d'avis Google ce mois-ci, et lesquels n'ont pas encore de réponse ?",
-      "Crée une demande : M. Leroy, porte d'entrée alu, à rappeler demain matin.",
-      "D'où viennent mes demandes signées cette année : site, agence ou plateformes ?",
+      "Qui pose où cette semaine, et quels chantiers attendent une date ?",
+      "Où en est le chantier Durand : il reste des réserves ?",
+      "Quels SAV sont à traiter, et qu'est-ce qui revient le plus ?",
+      "Mme Roux a appelé, son volet ne descend plus : note un SAV.",
+      "Crée une demande : M. Leroy, porte d'entrée alu, il attend mon appel.",
+      "Prépare un devis pour Mme Martin : 6 fenêtres PVC 1 250 par 1 350.",
     ],
+    navigateur: capturesAttendues.assistantOutilsPc,
+    telephone: capturesAttendues.assistantChatMobile,
     conversation: {
       legende: "Exemple de conversation, données fictives.",
       enTete: "Votre assistant IA",
@@ -159,19 +181,21 @@ export const fr = {
       q1: "Qu'est-ce que je pose cette semaine, et quels devis attendent une réponse ?",
       r1Poses: "Cette semaine, 2 poses :",
       poses: [
-        "mardi 15/12, Faure · Tournefeuille, 4 fenêtres PVC",
-        "jeudi 17/12, Blanc · Cugnaux, porte d'entrée alu",
+        "mardi 15/12 et mercredi 16/12, Faure · Tournefeuille, Karim et Julien, date confirmée au client",
+        "jeudi 17/12 matin, Blanc · Cugnaux, Karim, date pas encore confirmée",
       ],
       r1Devis: "3 devis attendent une réponse :",
       devis: [
-        "Chevalier · Muret, 3 960 €, envoyé il y a 17 jours, déjà relancé",
+        "Chevalier · Muret, 3 960 €, envoyé il y a 17 jours",
         "Mercier · Saint-Orens, 8 420,37 €, il y a 10 jours",
         "Girard · Castanet-Tolosan, 12 750 €, il y a 7 jours",
       ],
-      q2: "Prépare la relance pour les trois.",
-      r2: `3 brouillons sont prêts dans ${nom}. Rien n'est envoyé : relisez-les, puis validez.`,
-      brouillonTitre: "Brouillon, à valider",
-      brouillonTexte: "Relance de M. Mercier, devis de fenêtres PVC et porte d'entrée alu",
+      q2: "Mme Roux a appelé : le volet roulant de la chambre ne descend plus. Note un SAV.",
+      r2: "J'ai trouvé son chantier : Roux · L'Union, réceptionné le 02/11. Voici le SAV à créer :",
+      carteEtat: "À confirmer par vous",
+      carteTitre: "Nouveau SAV · Roux · L'Union",
+      carteTexte: "Volet roulant de la chambre qui ne descend plus.",
+      r2Fin: "Rien n'est envoyé à Mme Roux. Confirmez, et le SAV arrive dans vos SAV, en « Nouveau ».",
     },
   },
 
@@ -198,7 +222,7 @@ export const fr = {
       { icone: "percent", titre: "La TVA juste, ligne par ligne.", texte: "5,5 %, 10 % ou 20 %, totaux au centime, mentions obligatoires et formulaire de rétractation joints." },
       { icone: "send", titre: "Vérifier, puis envoyer.", texte: "PDF à votre logo et à votre couleur. Le client dit oui : « Marquer accepté », l'affaire passe en Chantiers." },
     ] as Fait[],
-    aVenir: { icone: "sparkles", titre: "Devis par IA", texte: "Dictez ou photographiez un devis fournisseur : l'IA propose les lignes, vous les validez une à une.", etat: "bientot" } as Fait,
+    aVenir: { icone: "sparkles", titre: "Ou demandez-le à l'assistant.", texte: "« Prépare un devis pour Mme Martin : 6 fenêtres PVC. » Le brouillon arrive avec vos articles et leurs prix ; vous vérifiez, vous choisissez la TVA, vous envoyez." } as Fait,
     scene: "Dans la camionnette, vous chiffrez avec « Mes articles », vous ajoutez une remise de 5 % (6 110,00 € HT, soit − 305,50 €). Vous touchez « Vérifier », puis « Envoyer à Mme Martin ». Le devis D-2026-014 est parti avant le chantier suivant.",
     navigateur: captures.devisEditeurPc,
     telephone: captures.devisVerifierMobile,
@@ -229,7 +253,6 @@ export const fr = {
     ] as Fait[],
     aVenir: { icone: "sparkles", titre: "Réponse proposée par l'IA", texte: "Vous la relisez avant qu'elle soit publiée.", etat: "bientot" } as Fait,
     regle: {
-      etat: "À valider",
       titre: "Le même lien pour tous vos clients.",
       texte: "Quelle que soit leur satisfaction, sans tri par note, sans cadeau. C'est la règle de Google : vos avis ne risquent pas d'être retirés de votre fiche.",
     },
@@ -249,32 +272,56 @@ export const fr = {
     aVenir: "À venir :",
   },
 
-  terrain: {
-    titre: "Sur le chantier comme au bureau.",
-    lead: "Le même outil sur votre téléphone, dans la camionnette, et sur l'ordinateur du bureau.",
+  chantiers: {
+    titre: "Vos poses planifiées, la réception signée sur place.",
+    lead: "La semaine de votre équipe sur un écran, une fiche de pose pour chaque poseur, et le PV signé au doigt le jour de la fin. Sur le téléphone comme sur l'ordinateur du bureau.",
     faits: [
-      { icone: "sun", titre: "Lisible en plein soleil.", texte: "Texte foncé sur fond clair, contrastes élevés, aucun gris pâle." },
-      { icone: "hand", titre: "Des boutons pour les gros doigts.", texte: "44 px au moins, utilisables avec des gants." },
-      { icone: "wifi-off", titre: "Peu de réseau ? Pas de souci.", texte: "Vos photos et vos notes sont gardées sur le téléphone et partent dès que le réseau revient." },
-      { icone: "monitor", titre: "Au bureau, l'écran complet.", texte: "Tableaux, devis et fiches sur grand écran, au clavier." },
+      { icone: "calendar-days", titre: "Le planning des poses.", texte: "La semaine de l'équipe, jour par jour. « À planifier » montre les chantiers qui attendent une date." },
+      { icone: "hard-hat", titre: "« Mes poses » pour vos poseurs.", texte: "Adresse, Itinéraire, Appeler, fiche de pose et plans. Jamais un montant." },
+      { icone: "signature", titre: "Le PV signé sur le téléphone.", texte: "Le client lit le PV et signe au doigt. Les réserves sont notées avec leurs photos, puis réglées une à une." },
+      { icone: "send", titre: "Le client prévenu de la date.", texte: "Vous relisez le message et vos consignes, puis il part. La veille, un rappel par e-mail, activé une fois par vous." },
     ] as Fait[],
-    installable: "Appli installable sur l'écran d'accueil du téléphone.",
-    scene: "Sonia, au bureau, prépare le devis sur l'ordinateur pendant que vous êtes chez le client. Vous le relisez sur votre téléphone, et il part.",
-    navigateur: captures.ficheAffaireJournalPc,
-    telephone: captures.ficheAffaireMobile,
+    aussi: "Aussi : fiche de pose (matériel, consommables, plans, points d'attention), constat avant travaux, photos Avant, Pendant et Après commentées.",
+    terrain: "Lisible en plein soleil, boutons utilisables avec des gants, l'écran complet au bureau. Appli installable sur l'écran d'accueil du téléphone.",
+    scene: "Mardi soir, vous planifiez la pose Faure pour Karim et vous prévenez Mme Faure. Jeudi matin, Karim ouvre « Mes poses » et touche « Itinéraire ». À la fin, Mme Faure lit le PV et signe au doigt sur le téléphone de Karim : le chantier passe à « Réceptionné ».",
+    navigateur: capturesAttendues.chantierPlanningPc,
+    telephone: capturesAttendues.chantierPvMobile,
+    remplacantNavigateur: captures.ficheAffaireJournalPc,
+    remplacantTelephone: captures.ficheAffaireMobile,
     photoAlt: "Sur un chantier, le téléphone en main.",
+  },
+
+  sav: {
+    titre: "Un souci après la pose ? Il arrive sur le bon chantier.",
+    lead: "Votre client scanne le QR collé sur votre facture, décrit le souci et joint ses photos. Vous retrouvez tout sur le chantier, vous classez en deux touches, vous suivez jusqu'au bout.",
+    faits: [
+      { icone: "qr-code", titre: "Un lien et un QR à coller partout.", texte: "Sur vos factures, votre PV, une étiquette sur l'appareil, le camion. Pas de compte à créer pour le client." },
+      { icone: "clipboard-paste", titre: "Par téléphone ou par e-mail aussi.", texte: "Vous notez le SAV depuis la fiche du chantier, ou « Coller un e-mail » reprend le texte reçu." },
+      { icone: "tags", titre: "Classé en deux touches.", texte: "Réglage, Casse, Panne ou défaut. Sous garantie, Hors garantie ou À voir : c'est vous qui choisissez, l'appli affiche la date de réception." },
+      { icone: "chart-column", titre: "Ce qui revient.", texte: "Les SAV comptés par produit, par fournisseur et par poseur, pour le dirigeant." },
+    ] as Fait[],
+    aVenir: { icone: "calendar-clock", titre: "Contrats d'entretien de pompe à chaleur", texte: "Date anniversaire, rappel et visite.", etat: "bientot" } as Fait,
+    scene: "Samedi, M. Petit scanne le QR collé sur sa facture : sa porte d'entrée frotte, il joint deux photos. Lundi matin, l'appli vous propose son chantier : « C'est lui ? ». Vous rattachez, vous classez « Réglage » et vous l'appelez.",
+    navigateur: capturesAttendues.savFichePc,
+    telephone: capturesAttendues.savFormulaireMobile,
+    panneau: {
+      icone: "wrench",
+      teinte: "sapin",
+      titre: "SAV",
+      lignes: ["Déclaré par le client avec ses photos", "Rattaché au bon chantier", "Classé et suivi jusqu'au bout"],
+    } as PanneauModule,
   },
 
   confiance: {
     titre: "Vos clients restent à vous. Rien ne part sans vous.",
     points: [
       { icone: "lock", titre: "Vos données à part.", texte: "Chaque entreprise a ses données à part, cloisonnées dans la base elle-même, et ce cloisonnement est testé à chaque point d'entrée." },
-      { icone: "user-check", titre: "Rien ne part sans votre accord.", texte: "Vous validez chaque devis, et une seule fois chaque modèle de message automatique." },
-      { icone: "users", titre: "Des rôles contrôlés.", texte: "Dirigeant et bureau ont chacun leurs droits, contrôlés par le serveur.", suite: { texte: "Rôle poseur, sans aucun montant.", etat: "bientot" as const } },
+      { icone: "user-check", titre: "Rien ne part sans votre accord.", texte: "Vous validez chaque devis et chaque message, et une seule fois chaque modèle de message automatique. L'assistant IA prépare des brouillons, il n'envoie rien." },
+      { icone: "users", titre: "Des rôles contrôlés.", texte: "Dirigeant, bureau et poseur ont chacun leurs droits, contrôlés par le serveur. Le poseur ne voit que ses poses, jamais un montant." },
       { icone: "star", titre: "Des avis dans les règles de Google.", texte: "Tous vos clients reçoivent le même lien, sans tri par note, sans cadeau. Vos avis ne risquent pas d'être retirés." },
       { icone: "shield", titre: "Les données de vos clients respectées.", texte: "Information de vos clients, lien pour ne plus recevoir de messages, durées de conservation, effacement sur demande. Les photos du Showroom sont nettoyées de leur position GPS et effacées après 30 jours." },
       { icone: "leaf", titre: "Travaux d'économies d'énergie.", texte: `Pompe à chaleur ou isolation ? La loi interdit la prospection par e-mail et SMS pour ces travaux : ${nom} coupe ces envois pour vous et vous garde le QR code.` },
-    ] as (Fait & { suite?: { texte: string; etat: "bientot" } })[],
+    ] as Fait[],
   },
 
   temoignages: {
@@ -288,13 +335,14 @@ export const fr = {
     prixAVenir: "Prix à venir",
     legendeTableau: "Les modules et leur mode de paiement",
     lignes: [
-      { module: [{ texte: "Socle" }], contenu: [{ texte: "Suivi des affaires, demandes entrantes, équipe (dirigeant et bureau), appli téléphone et PC" }], comment: "Toujours inclus", prix: null, socle: true },
-      { module: [{ texte: "Devis et factures" }], contenu: [{ texte: "Devis à la voix, PDF, articles ;" }, { texte: "factures et acomptes", etat: "bientot" }], comment: "À activer", prix: null },
-      { module: [{ texte: "Avis et réputation" }], contenu: [{ texte: "Demandes d'avis, QR code, fiche Google, alertes" }], comment: "À activer", prix: null },
-      { module: [{ texte: "Showroom IA" }], contenu: [{ texte: "Catalogue, liens clients, rendez-vous, un nombre de visuels par mois" }], comment: "À activer", prix: null },
-      { module: [{ texte: "Assistant IA", etat: "bientot" }], contenu: [{ texte: "Assistant relié par MCP, tableau de bord, IA de devis et de réponses" }], comment: "À activer", prix: null },
-      { module: [{ texte: "Chantiers et planning", etat: "bientot" }], contenu: [{ texte: "Poseur, planning, SAV, entretien" }], comment: "À activer", prix: null },
-      { module: [{ texte: "SMS" }], contenu: [{ texte: "Demandes d'avis et relances par SMS" }], comment: "Au volume", prix: null },
+      { teinte: "bleuet", module: [{ texte: "Socle" }], contenu: [{ texte: "Suivi des affaires, demandes entrantes, équipe (dirigeant et bureau), appli téléphone et PC" }], comment: "Toujours inclus", prix: null, socle: true },
+      { teinte: "soleil", module: [{ texte: "Devis et factures" }], contenu: [{ texte: "Devis à la voix, PDF, articles ;" }, { texte: "factures et acomptes", etat: "bientot" }], comment: "À activer", prix: null },
+      { teinte: "pomme", module: [{ texte: "Avis et réputation" }], contenu: [{ texte: "Demandes d'avis, QR code, fiche Google, alertes" }], comment: "À activer", prix: null },
+      { teinte: "prune", module: [{ texte: "Showroom IA" }], contenu: [{ texte: "Catalogue, liens clients, rendez-vous, un nombre de visuels par mois" }], comment: "À activer", prix: null },
+      { teinte: "violet", module: [{ texte: "Assistant IA" }], contenu: [{ texte: `Assistant dans l'appli, liaison avec ${assistantsExternes}, outils de chaque module ;` }, { texte: "tableau de bord", etat: "bientot" }], comment: "À activer", prix: null },
+      { teinte: "indigo", module: [{ texte: "Chantiers et planning" }], contenu: [{ texte: "Planning des poses, rôle Poseur, fiche de pose, PV signé sur le téléphone, photos" }], comment: "À activer", prix: null },
+      { teinte: "sapin", module: [{ texte: "SAV et entretien" }], contenu: [{ texte: "Formulaire et QR, suivi, « Ce qui revient » ;" }, { texte: "contrats d'entretien", etat: "bientot" }], comment: "À activer", prix: null },
+      { teinte: "ardoise", module: [{ texte: "SMS" }], contenu: [{ texte: "Demandes d'avis et relances par SMS" }], comment: "Au volume", prix: null },
     ] as LigneTarif[],
     agence: { module: "Avec l'agence", contenu: "Site, publicité, demandes qualifiées qui arrivent dans l'appli", lien: "Recevoir plus de demandes" },
     formulaire: {
@@ -315,13 +363,15 @@ export const fr = {
     autreLien: "Demandez-nous pendant la démo",
     questions: [
       { question: "Je dois changer de logiciel de devis ?", reponse: `Non. Commencez par le suivi des affaires et les avis, et gardez votre outil de devis le temps qu'il faut. Le jour où vous faites vos devis dans ${nom}, ils se remplissent seuls depuis l'affaire.` },
-      { question: "Ça marche sur un chantier sans réseau ?", reponse: "Vos photos et vos notes sont gardées sur le téléphone et partent au retour du réseau. Le devis et l'envoi aux clients demandent du réseau." },
-      { question: "L'IA envoie-t-elle des messages à mes clients sans moi ?", reponse: "Non. Vous validez chaque devis avant l'envoi, et une seule fois chaque modèle de message automatique (accusé de réception, demande d'avis). Sans votre accord, rien ne part." },
+      { question: "Ça marche sur un chantier sans réseau ?", reponse: "Il faut un peu de réseau pour enregistrer. Sans réseau, l'appli vous le dit, et un PV ou un constat en cours reste à l'écran, prêt à repartir avec « Réessayer ».", suite: { texte: "Photos gardées sur le téléphone et envoyées au retour du réseau :", etat: "bientot" } },
+      { question: "L'IA envoie-t-elle des messages à mes clients sans moi ?", reponse: "Non. L'assistant lit et prépare des brouillons (une demande, une note, un devis, un SAV), que vous confirmez. Rien ne part chez un client sans votre geste : vous validez chaque devis et chaque message, et une seule fois chaque modèle de message automatique (accusé de réception, demande d'avis, rappel la veille de la pose)." },
       { question: "Puis-je n'envoyer la demande d'avis qu'aux clients contents ?", reponse: "Non, et c'est pour vous protéger : Google interdit ce tri et peut retirer vos avis. Tous vos clients reçoivent le même lien, au bon moment, après la réception du chantier." },
       { question: "Les couleurs du Showroom sont-elles exactes ?", reponse: "Proches, pas exactes : chaque visuel porte la mention « visuel indicatif ». Montrez l'échantillon avant la commande." },
       { question: "Ma secrétaire peut-elle s'en servir au bureau ?", reponse: "Oui, sur ordinateur, avec le rôle Bureau : elle prépare et envoie les devis, suit les affaires. Les réglages légaux et les messages automatiques restent au dirigeant." },
       { question: "Je fais de la pompe à chaleur : c'est adapté ?", reponse: `Oui : étapes Aides et Mise en service, TVA à 5,5 % vérifiée. Pour les travaux d'économies d'énergie, la loi interdit la prospection par e-mail et SMS : ${nom} coupe ces envois et vous garde le QR code pour les avis.` },
       { question: "Et la facture électronique obligatoire ?", reponse: `${nom} se branche sur une plateforme agréée pour émettre vos factures électroniques avant l'échéance légale.`, etat: "bientot" },
+      { question: "Mes poseurs voient-ils mes prix ?", reponse: "Non. Avec le rôle Poseur, ils voient seulement leurs poses : adresse, Itinéraire, Appeler, fiche de pose, plans, photos et PV. Jamais un montant." },
+      { question: "Comment relier mon IA ?", reponse: `Le dirigeant active les connexions dans les réglages, puis chacun relie son propre compte à ${assistantsExternes}. L'écran « Ce que l'IA peut faire » donne l'adresse à copier et les étapes. Votre IA ne voit que ce que votre rôle permet, et vous coupez la liaison quand vous voulez.` },
     ] as Faq[],
   },
 
@@ -386,7 +436,9 @@ export const fr = {
         { label: "Suivi des affaires", href: "/#affaires" },
         { label: "Devis à la voix", href: "/#devis" },
         { label: "Showroom IA", href: "/#showroom" },
+        { label: "Chantiers et planning", href: "/#chantiers" },
         { label: "Avis Google", href: "/#avis" },
+        { label: "SAV", href: "/#sav" },
         { label: "Assistant IA", href: "/#assistant" },
         { label: `Les ${nombreModules} modules`, href: "/#modules" },
         { label: "Tarifs", href: "/#tarifs" },
@@ -403,6 +455,9 @@ export const fr = {
     },
     copyright: (annee: number) => `© ${annee} ${nom}`,
     captures: "Captures de l'application avec des données fictives.",
+    marques: config.chatgptEssaye
+      ? ["Claude est une marque d'Anthropic.", "ChatGPT est une marque d'OpenAI."]
+      : ["Claude est une marque d'Anthropic."],
   },
 
   commun: {

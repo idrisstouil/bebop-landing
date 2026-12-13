@@ -3,13 +3,13 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const alertVariants = cva(
-  "relative grid w-full grid-cols-[0_1fr] items-start gap-y-1 rounded-[2px] px-4 py-3 text-meta text-ink has-[>svg]:grid-cols-[20px_1fr] has-[>svg]:gap-x-3 [&>svg]:size-5 [&>svg]:translate-y-px",
+  "relative grid w-full grid-cols-[0_1fr] items-start gap-y-1 rounded-card px-4 py-3 text-meta text-ink has-[>svg]:grid-cols-[20px_1fr] has-[>svg]:gap-x-3 [&>svg]:size-5 [&>svg]:translate-y-px",
   {
     variants: {
       variant: {
-        neutre: "border border-line-strong bg-muted",
-        info: "border border-ink bg-paper",
-        destructive: "border-2 border-destructive bg-paper [&>svg]:text-destructive",
+        neutre: "border border-line bg-surface-2",
+        info: "bg-ciel-soft [&>svg]:text-ciel-text",
+        destructive: "border-2 border-danger bg-[#fdeceb] [&>svg]:text-danger-text",
       },
     },
     defaultVariants: { variant: "neutre" },

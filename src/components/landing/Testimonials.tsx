@@ -21,7 +21,7 @@ export function Testimonials() {
             <Card className="flex h-full flex-col p-6 xl:p-8">
               <blockquote className="line-clamp-4 text-h3 font-normal text-ink">«{" "}{typo(x.citation)}{" "}»</blockquote>
               <div className="mt-auto flex items-center gap-4 border-t border-line pt-4">
-                <ExportedImage placeholder="empty" src={x.photo} alt="" width={48} height={48} className="size-12 rounded-[2px] object-cover" />
+                <ExportedImage placeholder="empty" src={x.photo} alt="" width={48} height={48} className="size-12 rounded-full object-cover" />
                 <div>
                   <p className="font-bold text-ink">{typo(x.nom)}</p>
                   <p className="text-meta text-ink-2">
