@@ -168,7 +168,7 @@ const ok = (cond, msg) => { console.log(`${cond ? "OK  " : "ÉCHEC"} ${msg}`); i
     await page.close();
   }
 
-  // 9. Animations en boucle (WCAG 2.2.2) : elles tournent à l'écran, s'arrêtent hors écran, au survol et au bouton
+  // 9. Animations en boucle (WCAG 2.2.2) : elles tournent à l'écran, s'arrêtent hors écran et au bouton (pas au survol)
   //    pause ; avec mouvement réduit, état fixe sans bouton. Page cachée /leads : noindex, hors sitemap, sans lien.
   {
     const ANIMS = [["/", "#accueil figure"], ["/", "#demandes"], ["/leads", "#accueil"], ["/leads", "#tri"]];
@@ -196,6 +196,9 @@ const ok = (cond, msg) => { console.log(`${cond ? "OK  " : "ÉCHEC"} ${msg}`); i
       const d = await empreinte(page, sel);
       await page.waitForTimeout(4000);
       ok(d === (await empreinte(page, sel)), `${chemin} ${sel} : arrêtée après le bouton pause`);
+      await page.locator(`${sel} button[aria-label="Relancer l'animation"]`).click();
+      await page.waitForTimeout(5000);
+      ok(d !== (await empreinte(page, sel)), `${chemin} ${sel} : repart après le bouton lecture`);
       await page.close();
       const r = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
       await r.goto(URL + chemin, { waitUntil: "networkidle" });
@@ -205,16 +208,16 @@ const ok = (cond, msg) => { console.log(`${cond ? "OK  " : "ÉCHEC"} ${msg}`); i
       ok(e1 === (await empreinte(r, sel)) && (await r.locator(`${sel} button[aria-label^="Mettre"]`).count()) === 0, `${chemin} ${sel} : état fixe avec mouvement réduit`);
       await r.close();
     }
-    // Survol : l'animation 2 s'arrête tant que la souris est dessus
+    // Survol : la souris n'arrête pas l'animation 2 (elle tourne toujours ; seul le bouton l'arrête)
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(URL + "/", { waitUntil: "networkidle" });
     await page.$eval("#demandes", (e) => e.scrollIntoView({ block: "center" }));
     await page.waitForTimeout(1500);
     await page.hover("#demandes svg");
-    await page.waitForTimeout(2500);
+    await page.waitForTimeout(1000);
     const s1 = await empreinte(page, "#demandes");
     await page.waitForTimeout(4000);
-    ok(s1 === (await empreinte(page, "#demandes")), "/ #demandes : en pause au survol");
+    ok(s1 !== (await empreinte(page, "#demandes")), "/ #demandes : continue de tourner sous la souris");
     // /leads cachée
     const robots = await page.goto(URL + "/leads").then(() => page.$eval('meta[name="robots"]', (m) => m.content));
     ok(/noindex/.test(robots) && /nofollow/.test(robots), `/leads : ${robots}`);

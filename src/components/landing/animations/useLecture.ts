@@ -3,15 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Lecture d'une animation en boucle (WCAG 2.2.2) : elle tourne seulement si elle est à l'écran,
- * ni survolée ni focalisée, pas mise en pause par le bouton, et si l'utilisateur n'a pas demandé
- * moins d'animations. Au rendu serveur et sans JS : rien ne tourne (état fixe et lisible).
+ * Lecture d'une animation en boucle (WCAG 2.2.2) : elle tourne tant qu'elle est à l'écran, que le bouton
+ * pause n'a pas été pressé et que l'utilisateur n'a pas demandé moins d'animations. La souris ne l'arrête pas.
+ * Au rendu serveur et sans JS : rien ne tourne (état fixe et lisible).
  */
 export function useLecture<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [visible, setVisible] = useState(false);
-  const [survol, setSurvol] = useState(false);
-  const [focus, setFocus] = useState(false);
   const [pause, setPause] = useState(false);
   const [reduit, setReduit] = useState(true);
 
@@ -22,7 +20,7 @@ export function useLecture<T extends HTMLElement>() {
     mq.addEventListener("change", maj);
     const el = ref.current;
     if (!el) return () => mq.removeEventListener("change", maj);
-    const obs = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.25 });
+    const obs = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.1 });
     obs.observe(el);
     return () => {
       obs.disconnect();
@@ -30,16 +28,9 @@ export function useLecture<T extends HTMLElement>() {
     };
   }, []);
 
-  const joue = visible && !survol && !focus && !pause && !reduit;
+  const joue = visible && !pause && !reduit;
 
-  const evenements = {
-    onPointerEnter: (e: React.PointerEvent) => e.pointerType === "mouse" && setSurvol(true),
-    onPointerLeave: () => setSurvol(false),
-    onFocus: () => setFocus(true),
-    onBlur: (e: React.FocusEvent) => {
-      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocus(false);
-    },
-  };
+  const evenements = {};
 
   return { ref, joue, reduit, pause, basculer: () => setPause((p) => !p), evenements };
 }

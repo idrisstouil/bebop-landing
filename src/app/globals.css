@@ -167,3 +167,6 @@ html:not(.js) [data-slot="collapsible-trigger"] { display: none; }
   background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
   background-size: 40px 40px;
 }
+@keyframes flux-arrivee { from { opacity: 0; transform: translateY(10px); } }
+.flux-arrivee { animation: flux-arrivee 400ms var(--ease-out-expo) both; }
+@media (prefers-reduced-motion: reduce) { .flux-arrivee { animation: none; } }
