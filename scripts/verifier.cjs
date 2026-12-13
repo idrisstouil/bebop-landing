@@ -13,7 +13,7 @@ const ok = (cond, msg) => { console.log(`${cond ? "OK  " : "ÉCHEC"} ${msg}`); i
 
   // 1. axe-core WCAG 2.2 AA à 390 et 1 440 px, sur la page et les pages légales
   for (const w of [390, 1440]) {
-    for (const chemin of ["/", "/mentions-legales", "/confidentialite"]) {
+    for (const chemin of ["/", "/leads", "/mentions-legales", "/confidentialite"]) {
       const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
       const page = await ctx.newPage();
       await page.goto(URL + chemin, { waitUntil: "networkidle" });
@@ -25,9 +25,9 @@ const ok = (cond, msg) => { console.log(`${cond ? "OK  " : "ÉCHEC"} ${msg}`); i
   }
 
   // 2. Cibles de 44 × 44 px (hors liens dans une phrase) et aucun débordement horizontal
-  for (const w of [320, 390, 768, 1024, 1280, 1440]) {
+  for (const [w, chemin] of [320, 390, 768, 1024, 1280, 1440].flatMap((w) => [[w, "/"], [w, "/leads"]])) {
     const page = await browser.newPage({ viewport: { width: w, height: 900 } });
-    await page.goto(URL + "/", { waitUntil: "networkidle" });
+    await page.goto(URL + chemin, { waitUntil: "networkidle" });
     const petits = await page.$$eval("a[href], button, input, select, summary", (els) =>
       els.filter((e) => {
         const r = e.getBoundingClientRect();
@@ -36,9 +36,9 @@ const ok = (cond, msg) => { console.log(`${cond ? "OK  " : "ÉCHEC"} ${msg}`); i
         if (e.tagName === "A" && e.parentElement && e.parentElement.tagName === "P" && e.parentElement.textContent.trim() !== e.textContent.trim()) return false; // lien dans une phrase
         return r.height < 44 - 0.5 || r.width < 44 - 0.5;
       }).map((e) => `${e.tagName} « ${(e.textContent || e.getAttribute("aria-label") || "").trim().slice(0, 30)} » ${Math.round(e.getBoundingClientRect().width)}×${Math.round(e.getBoundingClientRect().height)}`));
-    ok(petits.length === 0, `cibles ≥ 44 px à ${w}px ${petits.slice(0, 6).join(" ; ")}`);
+    ok(petits.length === 0, `cibles ≥ 44 px à ${w}px ${chemin} ${petits.slice(0, 6).join(" ; ")}`);
     const deb = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    ok(deb <= 0, `pas de défilement horizontal à ${w}px (${deb})`);
+    ok(deb <= 0, `pas de défilement horizontal à ${w}px ${chemin} (${deb})`);
     await page.close();
   }
 
@@ -165,6 +165,63 @@ const ok = (cond, msg) => { console.log(`${cond ? "OK  " : "ÉCHEC"} ${msg}`); i
     ok(logs.some((l) => l.includes("non branché")), "avertissement dans la console");
     ok(await page.isVisible("text=Mention") || (await page.isVisible("text=utilise ces informations seulement")), "mention RGPD sous le formulaire");
     ok((await page.$$("#demo input[type=checkbox]")).length === 0, "aucune case précochée");
+    await page.close();
+  }
+
+  // 9. Animations en boucle (WCAG 2.2.2) : elles tournent à l'écran, s'arrêtent hors écran, au survol et au bouton
+  //    pause ; avec mouvement réduit, état fixe sans bouton. Page cachée /leads : noindex, hors sitemap, sans lien.
+  {
+    const ANIMS = [["/", "#accueil figure"], ["/", "#demandes"], ["/leads", "#accueil"], ["/leads", "#tri"]];
+    const empreinte = (page, sel) => page.$eval(sel, (e) => e.innerHTML.length + "|" + [...e.querySelectorAll("[data-etat],[style]")].map((x) => (x.getAttribute("data-etat") || "") + (x.getAttribute("style") || "")).join("").length + "|" + e.textContent);
+    for (const [chemin, sel] of ANIMS) {
+      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      await page.goto(URL + chemin, { waitUntil: "networkidle" });
+      await page.$eval(sel, (e) => e.scrollIntoView({ block: "center" }));
+      await page.mouse.move(2, 2);
+      const a = await empreinte(page, sel);
+      await page.waitForTimeout(5000);
+      const b = await empreinte(page, sel);
+      ok(a !== b, `${chemin} ${sel} : l'animation tourne à l'écran`);
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await page.waitForTimeout(3000);
+      const c = await empreinte(page, sel);
+      await page.waitForTimeout(4000);
+      ok(c === (await empreinte(page, sel)), `${chemin} ${sel} : en pause hors écran`);
+      await page.$eval(sel, (e) => e.scrollIntoView({ block: "center" }));
+      const bouton = page.locator(`${sel} button[aria-label="Mettre l'animation en pause"]`);
+      await bouton.click();
+      ok((await page.locator(`${sel} button[aria-label="Relancer l'animation"]`).count()) === 1, `${chemin} ${sel} : bouton pause (44 px) → lecture`);
+      await page.mouse.move(2, 2);
+      await page.waitForTimeout(3000);
+      const d = await empreinte(page, sel);
+      await page.waitForTimeout(4000);
+      ok(d === (await empreinte(page, sel)), `${chemin} ${sel} : arrêtée après le bouton pause`);
+      await page.close();
+      const r = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+      await r.goto(URL + chemin, { waitUntil: "networkidle" });
+      await r.$eval(sel, (e) => e.scrollIntoView({ block: "center" }));
+      const e1 = await empreinte(r, sel);
+      await r.waitForTimeout(6000);
+      ok(e1 === (await empreinte(r, sel)) && (await r.locator(`${sel} button[aria-label^="Mettre"]`).count()) === 0, `${chemin} ${sel} : état fixe avec mouvement réduit`);
+      await r.close();
+    }
+    // Survol : l'animation 2 s'arrête tant que la souris est dessus
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await page.goto(URL + "/", { waitUntil: "networkidle" });
+    await page.$eval("#demandes", (e) => e.scrollIntoView({ block: "center" }));
+    await page.waitForTimeout(1500);
+    await page.hover("#demandes svg");
+    await page.waitForTimeout(2500);
+    const s1 = await empreinte(page, "#demandes");
+    await page.waitForTimeout(4000);
+    ok(s1 === (await empreinte(page, "#demandes")), "/ #demandes : en pause au survol");
+    // /leads cachée
+    const robots = await page.goto(URL + "/leads").then(() => page.$eval('meta[name="robots"]', (m) => m.content));
+    ok(/noindex/.test(robots) && /nofollow/.test(robots), `/leads : ${robots}`);
+    const plan = await (await fetch(URL + "/sitemap.xml")).text();
+    ok(!plan.includes("/leads"), "/leads absente du sitemap");
+    await page.goto(URL + "/", { waitUntil: "networkidle" });
+    ok((await page.$$eval('a[href*="leads"]', (x) => x.length)) === 0, "aucun lien vers /leads depuis la landing");
     await page.close();
   }
 

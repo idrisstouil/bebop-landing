@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     title: t.meta.title,
     description: t.meta.description,
     ...(config.siteUrl ? { url: "/" } : {}),
-    images: [{ url: "/og-bebop360.png", width: 1200, height: 630, alt: t.hero.titre }],
+    images: [{ url: "/og-beabop.png", width: 1200, height: 630, alt: t.hero.titre }],
   },
-  twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description, images: ["/og-bebop360.png"] },
+  twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description, images: ["/og-beabop.png"] },
   formatDetection: { telephone: false },
 };
 

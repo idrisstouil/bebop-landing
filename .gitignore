@@ -43,3 +43,5 @@ next-env.d.ts
 # Images générées par next-image-export-optimizer à chaque construction
 /public/assets/captures/nextImageExportOptimizer/
 /public/assets/captures/next-image-export-optimizer-hashes.json
+/public/nextImageExportOptimizer/
+/public/next-image-export-optimizer-hashes.json

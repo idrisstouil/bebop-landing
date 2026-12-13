@@ -1,5 +1,6 @@
 import { config } from "@content/config";
 import { t } from "@/lib/contenu";
+import { Logo } from "./Logo";
 
 const f = t.footer;
 const lien = "inline-flex min-h-11 min-w-11 items-center text-meta font-semibold text-ink-2 hover:underline hover:underline-offset-[3px]";
@@ -12,7 +13,9 @@ export function Footer({ accueil = true }: { accueil?: boolean }) {
     <footer className="border-t border-line bg-bg px-page pt-12 pb-8 md:pt-16">
       <div className="grille gap-y-10">
         <div className="col-span-4 md:col-span-8 xl:col-span-4">
-          <p className="text-xl leading-none font-extrabold text-ink">{f.nom}</p>
+          <a href={ancre("/#accueil")} className="-ml-1 inline-flex h-11 items-center rounded-control px-1">
+            <Logo />
+          </a>
           <p className="mt-3 max-w-[36ch] text-meta text-ink-2">{f.phrase}</p>
         </div>
         <div className="col-span-4 grid gap-8 md:col-span-8 md:grid-cols-3 xl:col-span-8">

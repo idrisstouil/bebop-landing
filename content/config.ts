@@ -9,18 +9,19 @@ export type Editeur = {
 };
 
 export const config = {
-  nom: "Bebop 360", // Nom de travail, non validé. Jamais écrit en dur ailleurs.
+  nom: "Beabop", // Nom de marque (D121). Jamais écrit en dur ailleurs.
   // Pastille « Bientôt » sur chaque fonction dont l'état est "bientot".
   // Garder à true jusqu'au lancement : présenter comme disponible une fonction qui n'existe pas
   // peut être une pratique commerciale trompeuse (Code de la consommation, L121-2).
   // Quand une fonction est livrée, passer SON état à "v1" dans content/modules.ts.
   afficherBientot: true as boolean,
-  siteUrl: null as string | null, // Domaine inconnu : null = noindex + robots "Disallow: /"
-  urlAppli: null as string | null, // null = bouton « Se connecter » masqué
+  siteUrl: "https://beabop.fr" as string | null, // Domaine (D122) ; null = noindex + robots "Disallow: /"
+  urlAppli: "https://app.beabop.fr" as string | null, // L'appli (D122) ; null = bouton « Se connecter » masqué
   urlAgence: null as string | null, // null = lien « Recevoir plus de demandes » masqué
   emailContact: null as string | null, // Repli du formulaire et mention RGPD
   formEndpoint: (process.env.NEXT_PUBLIC_FORM_ENDPOINT || null) as string | null,
   dureeDemoMinutes: 20 as number | null, // null = la durée n'est pas écrite
+  dureeSiteJours: null as number | null, // Page /leads : null = « Prêt en quelques jours », sans durée chiffrée
   editeur: {
     raisonSociale: null,
     adresse: null,

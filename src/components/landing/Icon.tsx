@@ -2,7 +2,7 @@ import {
   Bell, CalendarClock, CalendarDays, Camera, ChartColumn, ClipboardPaste, Clock, FilePenLine, FolderOpen, Hand,
   HandCoins, HardHat, Inbox, Info, Leaf, ListChecks, Lock, MapPin, MessageSquare, MessageSquareText,
   MessagesSquare, Mic, Monitor, Percent, Phone, QrCode, Receipt, Route, ScanEye, Send, Shield, ShieldCheck,
-  Signature, Sparkles, SquareKanban, Star, Sun, Tags, UserCheck, UserRound, Users, WifiOff, Wrench, Zap,
+  Signature, Sparkles, Megaphone, Search, Globe, Filter, CircleCheck, SquareKanban, Star, Sun, Tags, UserCheck, UserRound, Users, WifiOff, Wrench, Zap,
   type LucideIcon, type LucideProps,
 } from "lucide-react";
 import type { IconName } from "@content/types";
@@ -17,6 +17,7 @@ const icones: Record<IconName | "route", LucideIcon> = {
   "hard-hat": HardHat, receipt: Receipt, "hand-coins": HandCoins, "user-round": UserRound, "map-pin": MapPin,
   info: Info, "calendar-days": CalendarDays, signature: Signature, camera: Camera,
   "clipboard-paste": ClipboardPaste, tags: Tags, "chart-column": ChartColumn, "calendar-clock": CalendarClock,
+  megaphone: Megaphone, search: Search, globe: Globe, filter: Filter, "circle-check": CircleCheck,
 };
 
 /** Icône Lucide décorative, désignée par son nom de content/. */
