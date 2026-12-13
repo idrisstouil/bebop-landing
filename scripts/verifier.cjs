@@ -1,5 +1,7 @@
 // Contrôles automatiques de la liste de vérification (§ 11) sur l'export servi en local.
 // Lancer : npm run build && npm run serve, puis node scripts/verifier.cjs
+// Pastilles pleines du parcours : Ciel, Violet, Prune, Soleil, Indigo, Pomme (§ 5, S3).
+const TEINTES_PARCOURS = ["rgb(56, 178, 240)", "rgb(139, 69, 230)", "rgb(167, 51, 158)", "rgb(255, 201, 51)", "rgb(90, 72, 214)", "rgb(154, 209, 75)"];
 const { chromium } = require("playwright");
 const { AxeBuilder } = require("@axe-core/playwright");
 const URL = process.env.URL ?? "http://localhost:3000";
@@ -84,7 +86,7 @@ const ok = (cond, msg) => { console.log(`${cond ? "OK  " : "ÉCHEC"} ${msg}`); i
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
     await page.goto(URL + "/", { waitUntil: "networkidle" });
     const fonds = await page.$$eval("#parcours ol > li > div:first-child > span:first-child", (els) => els.map((e) => getComputedStyle(e).backgroundColor));
-    ok(fonds.length === 6 && fonds.every((c) => c === "rgb(0, 131, 81)"), `parcours rempli avec mouvement réduit (${fonds.join(", ")})`);
+    ok(fonds.length === 6 && fonds.every((c, i) => c === TEINTES_PARCOURS[i]), `parcours rempli avec mouvement réduit (${fonds.join(", ")})`);
     ok((await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)) === "auto", "défilement non animé");
     await page.close();
   }
@@ -95,7 +97,7 @@ const ok = (cond, msg) => { console.log(`${cond ? "OK  " : "ÉCHEC"} ${msg}`); i
     await page.$eval("#parcours", (e) => e.scrollIntoView());
     await page.waitForTimeout(1800);
     const fonds = await page.$$eval("#parcours ol > li > div:first-child > span:first-child", (els) => els.map((e) => getComputedStyle(e).backgroundColor));
-    ok(fonds.every((c) => c === "rgb(0, 131, 81)"), "parcours rempli après l'animation");
+    ok(fonds.length === 6 && fonds.every((c, i) => c === TEINTES_PARCOURS[i]), "parcours rempli après l'animation");
     await page.close();
   }
 

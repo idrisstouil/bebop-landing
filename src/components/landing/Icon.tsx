@@ -1,8 +1,9 @@
 import {
-  Bell, Clock, FilePenLine, FolderOpen, Hand, HandCoins, HardHat, Inbox, Info, Leaf, ListChecks, Lock,
-  MapPin, MessageSquare, MessageSquareText, MessagesSquare, Mic, Monitor, Percent, Phone, QrCode, Receipt,
-  Route, ScanEye, Send, Shield, ShieldCheck, Sparkles, SquareKanban, Star, Sun, UserCheck, UserRound, Users,
-  WifiOff, Wrench, Zap, type LucideIcon, type LucideProps,
+  Bell, CalendarClock, CalendarDays, Camera, ChartColumn, ClipboardPaste, Clock, FilePenLine, FolderOpen, Hand,
+  HandCoins, HardHat, Inbox, Info, Leaf, ListChecks, Lock, MapPin, MessageSquare, MessageSquareText,
+  MessagesSquare, Mic, Monitor, Percent, Phone, QrCode, Receipt, Route, ScanEye, Send, Shield, ShieldCheck,
+  Signature, Sparkles, SquareKanban, Star, Sun, Tags, UserCheck, UserRound, Users, WifiOff, Wrench, Zap,
+  type LucideIcon, type LucideProps,
 } from "lucide-react";
 import type { IconName } from "@content/types";
 
@@ -14,11 +15,12 @@ const icones: Record<IconName | "route", LucideIcon> = {
   "qr-code": QrCode, bell: Bell, sun: Sun, hand: Hand, "wifi-off": WifiOff, monitor: Monitor, lock: Lock,
   "user-check": UserCheck, users: Users, shield: Shield, leaf: Leaf, "message-square-text": MessageSquareText,
   "hard-hat": HardHat, receipt: Receipt, "hand-coins": HandCoins, "user-round": UserRound, "map-pin": MapPin,
-  info: Info,
+  info: Info, "calendar-days": CalendarDays, signature: Signature, camera: Camera,
+  "clipboard-paste": ClipboardPaste, tags: Tags, "chart-column": ChartColumn, "calendar-clock": CalendarClock,
 };
 
 /** Icône Lucide décorative, désignée par son nom de content/. */
-export function Icon({ name, ...props }: { name: IconName | "route" } & LucideProps) {
+export function Icon({ name, ...props }: { name: IconName | "route"; } & LucideProps) {
   const Composant = icones[name];
   return <Composant aria-hidden focusable={false} {...props} />;
 }

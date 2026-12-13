@@ -5,16 +5,16 @@ import { Section } from "./Section";
 
 const d = t.demo;
 
-/** S15 : appel final et formulaire, bande bleu nuit pleine largeur. */
+/** S15 : appel final et formulaire, bande bleu outremer pleine largeur ; seule la carte est arrondie. */
 export function DemoSection() {
   return (
-    <Section id="demo" fond="N">
+    <Section id="demo" fond="H">
       <div className="grille items-center gap-y-10">
         <div className="col-span-4 md:col-span-8 xl:col-span-6">
           <h2 id="demo-titre" className="max-w-[14ch] text-display text-white">
             {d.titre}
           </h2>
-          <p className="mt-4 max-w-[52ch] text-lead text-shell-muted">{d.lead}</p>
+          <p className="mt-4 max-w-[52ch] text-lead text-on-brand-2">{d.lead}</p>
           <ul className="mt-8 flex flex-col gap-3">
             {d.points.map((x) => (
               <li key={x} className="flex items-start gap-3 text-meta text-white">

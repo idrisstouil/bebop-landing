@@ -1,4 +1,4 @@
-// Montants et dates au format français (U+202F remplacée par U+00A0, absente d'Archivo).
+// Montants et dates au format français (U+202F remplacée par U+00A0, absente de Plus Jakarta Sans).
 const fix = (s: string) => s.replace(/[  ]/g, " ");
 
 export function montant(valeur: number, decimales: 0 | 2 = 2): string {

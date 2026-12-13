@@ -47,7 +47,7 @@ export const mentionsLegales: PageLegale = {
     {
       titre: "Propriété intellectuelle",
       paragraphes: [
-        `Les textes, captures et éléments graphiques de ce site appartiennent à ${editeur}, sauf mention contraire. La police Archivo est utilisée sous licence SIL Open Font License 1.1.`,
+        `Les textes, captures et éléments graphiques de ce site appartiennent à ${editeur}, sauf mention contraire. La police Plus Jakarta Sans est utilisée sous licence SIL Open Font License 1.1.`,
       ],
     },
     {

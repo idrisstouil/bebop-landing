@@ -81,7 +81,7 @@ export function DemoForm() {
     erreurs[k] ? { "aria-invalid": true as const, "aria-describedby": `demo-${k}-erreur` } : {};
 
   return (
-    <div className="rounded-[2px] bg-paper p-6 text-ink md:p-8">
+    <div className="rounded-feature bg-surface p-6 text-ink shadow-device-h md:p-8">
       <div aria-live="polite">
         {resultat === "ok" ? (
           <div className="py-8">
@@ -92,7 +92,7 @@ export function DemoForm() {
       </div>
       {resultat !== "ok" ? (
         <form ref={form} noValidate onSubmit={soumettre} aria-labelledby="demo-form-titre" className="flex flex-col gap-4">
-          <h3 id="demo-form-titre" className="text-xl leading-[1.3] font-semibold">
+          <h3 id="demo-form-titre" className="text-[1.375rem] leading-[1.25] font-extrabold tracking-[-0.01em]">
             {d.titre}
           </h3>
           <Champ id="demo-nom" label={d.nom} erreur={erreurs.nom}>

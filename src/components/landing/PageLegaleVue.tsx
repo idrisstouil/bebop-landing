@@ -9,7 +9,7 @@ export function PageLegaleVue({ page }: { page: PageLegale }) {
   return (
     <>
       <Nav accueil={false} />
-      <main id="contenu" tabIndex={-1} className="bg-paper px-page py-section outline-none">
+      <main id="contenu" tabIndex={-1} className="bg-surface px-page py-section outline-none">
         <article className="max-w-[62ch]">
           <h1 className="text-h2 text-ink">{typo(page.titre)}</h1>
           <Alert variant="neutre" role="note" className="mt-6">

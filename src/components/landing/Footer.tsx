@@ -9,10 +9,10 @@ export function Footer({ accueil = true }: { accueil?: boolean }) {
   const ancre = (h: string) => (accueil ? h.replace(/^\//, "") : h);
   const annee = new Date().getFullYear();
   return (
-    <footer className="border-t border-line bg-paper-tint px-page pt-12 pb-8 md:pt-16">
+    <footer className="border-t border-line bg-bg px-page pt-12 pb-8 md:pt-16">
       <div className="grille gap-y-10">
         <div className="col-span-4 md:col-span-8 xl:col-span-4">
-          <p className="text-xl leading-none font-bold text-ink">{f.nom}</p>
+          <p className="text-xl leading-none font-extrabold text-ink">{f.nom}</p>
           <p className="mt-3 max-w-[36ch] text-meta text-ink-2">{f.phrase}</p>
         </div>
         <div className="col-span-4 grid gap-8 md:col-span-8 md:grid-cols-3 xl:col-span-8">
@@ -46,7 +46,12 @@ export function Footer({ accueil = true }: { accueil?: boolean }) {
       </div>
       <div className="mt-10 flex flex-col gap-2 border-t border-line pt-6 text-meta text-ink-2 md:flex-row md:justify-between">
         <p className="tabular">{f.copyright(annee)}</p>
-        <p>{f.captures}</p>
+        <div className="md:text-right">
+          <p>{f.captures}</p>
+          {f.marques.map((x) => (
+            <p key={x}>{x}</p>
+          ))}
+        </div>
       </div>
     </footer>
   );

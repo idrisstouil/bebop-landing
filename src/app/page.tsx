@@ -11,7 +11,8 @@ import { ModuleBand } from "@/components/landing/ModuleBand";
 import { Nav } from "@/components/landing/Nav";
 import { Parcours } from "@/components/landing/Parcours";
 import { Pricing } from "@/components/landing/Pricing";
-import { Terrain } from "@/components/landing/Terrain";
+import { Chantiers } from "@/components/landing/Chantiers";
+import { Sav } from "@/components/landing/Sav";
 import { Testimonials } from "@/components/landing/Testimonials";
 
 /** La page, dans l'ordre du § 5. */
@@ -29,7 +30,8 @@ export default function Page() {
         <Showroom />
         <Avis />
         <AllModules />
-        <Terrain />
+        <Chantiers />
+        <Sav />
         <Confiance />
         <Testimonials />
         <Pricing />

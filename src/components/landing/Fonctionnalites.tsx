@@ -1,11 +1,10 @@
-import { Info } from "lucide-react";
+import { Info, ShieldCheck } from "lucide-react";
 import { t } from "@/lib/contenu";
 import { Bientot } from "./Bientot";
 import { Appareils, PhoneFrame } from "./DeviceFrame";
 import { FeatureRow } from "./FeatureRow";
 import { Scene } from "./Scene";
 import { Section } from "./Section";
-import { StatusSquare } from "./StatusSquare";
 
 // Navigateur sur 6 colonnes moins le décalage du téléphone (48 px) à ≥ 1 280 px.
 const SIZES_RANGEE = "(min-width: 1280px) 512px, (min-width: 768px) calc(100vw - 48px), 1px";
@@ -17,6 +16,7 @@ export function Affaires() {
     <FeatureRow
       id="affaires"
       fond="B"
+      teinte="bleuet"
       titre={a.titre}
       lead={a.lead}
       faits={a.faits}
@@ -32,7 +32,8 @@ export function Devis() {
   return (
     <FeatureRow
       id="devis"
-      fond="C"
+      fond="P"
+      teinte="soleil"
       reverse
       titre={d.titre}
       lead={d.lead}
@@ -50,21 +51,22 @@ export function Avis() {
   return (
     <FeatureRow
       id="avis"
-      fond="C"
+      fond="P"
+      teinte="pomme"
       titre={a.titre}
       lead={a.lead}
       faits={a.faits}
       aVenir={a.aVenir}
       scene={a.scene}
       apres={
-        <div className="mt-8 rounded-[2px] border border-brand bg-accent p-4 xl:hidden">
+        <div className="mt-8 xl:hidden">
           <Regle />
         </div>
       }
       visuel={
         <div className="flex flex-col gap-8">
           <Appareils navigateur={a.navigateur} telephone={a.telephone} navigateurSizes={SIZES_RANGEE} />
-          <div className="hidden rounded-[2px] border border-brand bg-accent p-4 xl:ml-12 xl:block">
+          <div className="hidden xl:ml-12 xl:block">
             <Regle />
           </div>
         </div>
@@ -76,13 +78,13 @@ export function Avis() {
 function Regle() {
   const r = t.avis.regle;
   return (
-    <>
-      <p className="flex items-baseline gap-3 text-label text-ink">
-        <StatusSquare variant="validate" className="translate-y-px" />
-        {r.titre}
-      </p>
-      <p className="mt-2 text-meta text-ink-2">{r.texte}</p>
-    </>
+    <div className="flex gap-3 rounded-card bg-surface p-4 ring-2 ring-brand ring-inset">
+      <ShieldCheck aria-hidden className="size-5 shrink-0 text-brand-text" />
+      <div>
+        <p className="font-semibold text-ink">{r.titre}</p>
+        <p className="mt-1 text-meta text-ink-2">{r.texte}</p>
+      </div>
+    </div>
   );
 }
 
@@ -90,12 +92,12 @@ function Regle() {
 export function Showroom() {
   const s = t.showroom;
   return (
-    <Section id="showroom" fond="B">
+    <Section id="showroom" fond="B" teinte="prune">
       <div className="max-w-[48rem]">
         <h2 id="showroom-titre" className="max-w-[20ch] text-h2 text-ink">
           {s.titre}
         </h2>
-        <p className="mt-4 max-w-[52ch] text-lead">{s.lead}</p>
+        <p className="mt-4 max-w-[52ch] text-lead text-ink-2">{s.lead}</p>
       </div>
       <div
         role="region"
@@ -114,7 +116,7 @@ export function Showroom() {
               <div className="mt-6 flex items-start gap-4">
                 <span
                   aria-hidden
-                  className="flex size-9 shrink-0 items-center justify-center rounded-[2px] bg-accent text-base font-bold text-brand-text tabular"
+                  className="flex size-9 shrink-0 items-center justify-center rounded-full bg-prune-soft text-base font-extrabold text-prune-text tabular"
                 >
                   {i + 1}
                 </span>
@@ -139,7 +141,7 @@ export function Showroom() {
             <Bientot etat={s.simulateur.etat} />
           </p>
         </div>
-        <Scene texte={s.scene} fond="B" />
+        <Scene texte={s.scene} />
       </div>
     </Section>
   );

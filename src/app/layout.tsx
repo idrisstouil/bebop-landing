@@ -4,18 +4,18 @@ import { config } from "@content/config";
 import { t } from "@/lib/contenu";
 import "./globals.css";
 
-// Archivo en local, police variable 400 à 700 (OFL). Aucune requête vers un tiers.
-const archivo = localFont({
-  src: "./fonts/archivo-latin.woff2",
-  variable: "--font-archivo",
-  weight: "400 700",
+// Plus Jakarta Sans en local, police variable (OFL), graisses 400 à 800. Aucune requête vers un tiers.
+const jakarta = localFont({
+  src: "./fonts/plus-jakarta-sans-latin.woff2",
+  variable: "--font-jakarta",
+  weight: "400 800",
   display: "swap",
   preload: true,
 });
-const archivoExt = localFont({
-  src: "./fonts/archivo-latin-ext.woff2",
-  variable: "--font-archivo-ext",
-  weight: "400 700",
+const jakartaExt = localFont({
+  src: "./fonts/plus-jakarta-sans-latin-ext.woff2",
+  variable: "--font-jakarta-ext",
+  weight: "400 800",
   display: "swap",
   preload: false,
 });
@@ -49,7 +49,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${archivo.variable} ${archivoExt.variable}`}>
+    <html lang="fr" className={`${jakarta.variable} ${jakartaExt.variable}`}>
       <head>
         {/* Marque la présence de JS : sans JS, les réponses repliées restent visibles. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

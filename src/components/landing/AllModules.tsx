@@ -4,6 +4,7 @@ import { etatModule, fonctionsTriees, groupes, modules } from "@content/modules"
 import type { Fonction, Module } from "@content/types";
 import { t } from "@/lib/contenu";
 import { typo } from "@/lib/typo";
+import { teintes } from "@/lib/teintes";
 import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 import { Bientot } from "./Bientot";
@@ -19,7 +20,7 @@ function LigneFonction({ f }: { f: Fonction }) {
   return (
     <li className="flex gap-2 text-meta text-ink">
       {dispo ? (
-        <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-success-text" />
+        <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-done-text" />
       ) : (
         <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-ink-2" />
       )}
@@ -37,12 +38,12 @@ function CarteModule({ module }: { module: Module }) {
   const premieres = fonctions.slice(0, VISIBLES);
   const suite = fonctions.slice(VISIBLES);
   return (
-    <Card className="flex flex-col p-6">
+    <Card className="flex flex-col p-5 md:p-6">
       <div className="flex items-start gap-4">
-        <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-[2px] bg-accent">
-          <Icon name={module.icone} className="size-6 text-brand-text" />
+        <span aria-hidden className={cn("flex size-11 shrink-0 items-center justify-center rounded-card", teintes[module.teinte].pastel)}>
+          <Icon name={module.icone} className={cn("size-6", teintes[module.teinte].texte)} />
         </span>
-        <h4 className="pt-1.5 text-h3 text-ink">
+        <h4 className="pt-2 text-h3 text-ink">
           {typo(module.nom)}
           <Bientot etat={etatModule(module)} />
         </h4>
@@ -66,17 +67,17 @@ function CarteModule({ module }: { module: Module }) {
   );
 }
 
-/** S9 : les 14 modules en 5 groupes. */
+/** S9 : les 15 modules en 5 groupes. */
 export function AllModules() {
   return (
-    <Section id="modules" fond="B">
+    <Section id="modules" fond="C">
       <h2 id="modules-titre" className="max-w-[20ch] text-h2 text-ink">
         {m.titre}
       </h2>
-      <p className="mt-4 max-w-[52ch] text-lead">{m.lead}</p>
+      <p className="mt-4 max-w-[52ch] text-lead text-ink-2">{m.lead}</p>
       <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-meta text-ink">
         <li className="flex items-center gap-2">
-          <Check aria-hidden className="size-4 text-success-text" />
+          <Check aria-hidden className="size-4 text-done-text" />
           {m.legendeDisponible}
         </li>
         {config.afficherBientot ? (

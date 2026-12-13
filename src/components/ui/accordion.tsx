@@ -25,7 +25,7 @@ function AccordionTrigger({ className, children, ...props }: React.ComponentProp
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "flex min-h-14 flex-1 cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left text-lg leading-[1.3] font-semibold transition-colors duration-150 hover:bg-muted md:min-h-16 md:px-6 [&[data-state=open]>svg]:rotate-180",
+          "flex min-h-14 flex-1 cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left text-lg leading-[1.3] font-semibold transition-colors duration-150 hover:bg-surface-2 md:min-h-16 md:px-6 [&[data-state=open]>svg]:rotate-180",
           className,
         )}
         {...props}
@@ -40,7 +40,7 @@ function AccordionTrigger({ className, children, ...props }: React.ComponentProp
 function AccordionContent({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
     <AccordionPrimitive.Content data-slot="accordion-content" forceMount className="accordeon-contenu" {...props}>
-      <div className={cn("max-w-[62ch] px-4 pb-6 text-body text-ink-2 md:px-6", className)}>{children}</div>
+      <div className={cn("max-w-[62ch] px-5 pb-6 text-body text-ink-2 md:px-6", className)}>{children}</div>
     </AccordionPrimitive.Content>
   );
 }
