@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { t } from "@/lib/contenu";
 import { cn } from "@/lib/utils";
 import { Icon } from "../Icon";
@@ -29,19 +29,17 @@ const MO = { l: 360, h: 230, cx: 180, cy: 168, r: 44 };
 const xSource = (i: number) => 36 + i * 72;
 const cheminsMO = f.sources.map((_, i) => courbe(xSource(i), 18, MO.cx - 16 + i * 8, MO.cy - MO.r - 4, "v"));
 
-type Carte = { id: number; type: "nouvelle" | "accuse" | "aFaire"; texte: string; source?: string; heure: string; etat: "entre" | "pose" | "sort" };
+type Carte = { id: number; type: "nouvelle" | "accuse" | "aFaire"; texte: string; source?: string; heure: string };
 
-function cartesDe(k: number, base: number): Omit<Carte, "etat">[] {
+/** La carte n° j : chaque demande donne 3 cartes, toujours dans le même ordre (demande, accusé, rappel). */
+function carte(j: number): Carte {
+  const k = Math.floor(j / 3);
   const d = f.demandes[k % f.demandes.length];
   const minute = f.debut + k * 9;
-  return [
-    { id: base, type: "nouvelle", texte: `${f.nouvelle} · ${d.travaux}`, source: f.sources[d.source].libelle, heure: heure(minute) },
-    { id: base + 1, type: "accuse", texte: f.accuse, heure: heure(minute) },
-    { id: base + 2, type: "aFaire", texte: f.aFaire, heure: heure(minute + 1) },
-  ];
+  if (j % 3 === 0) return { id: j, type: "nouvelle", texte: `${f.nouvelle} · ${d.travaux}`, source: f.sources[d.source].libelle, heure: heure(minute) };
+  if (j % 3 === 1) return { id: j, type: "accuse", texte: f.accuse, heure: heure(minute) };
+  return { id: j, type: "aFaire", texte: f.aFaire, heure: heure(minute + 1) };
 }
-
-const depart = (): Carte[] => cartesDe(0, 0).map((c) => ({ ...c, etat: "pose" }));
 
 function Centre({ cx, cy, r, actif }: { cx: number; cy: number; r: number; actif: boolean }) {
   return (
@@ -54,12 +52,12 @@ function Centre({ cx, cy, r, actif }: { cx: number; cy: number; r: number; actif
   );
 }
 
-function CarteFlux({ c }: { c: Carte }) {
+function CarteFlux({ c, anime }: { c: Carte; anime: boolean }) {
   const icone = c.type === "nouvelle" ? "inbox" : c.type === "accuse" ? "send" : "list-checks";
   return (
     <li
-      className="flux-carte flex items-start gap-3 rounded-card border border-night-line bg-[#232a3e] px-3.5 py-3"
-      data-etat={c.etat}
+      data-cle={c.id}
+      className={cn("flex items-start gap-3 rounded-card border border-night-line bg-[#232a3e] px-3.5 py-3", anime && "flux-arrivee")}
     >
       <span
         className={cn(
@@ -81,48 +79,61 @@ function CarteFlux({ c }: { c: Carte }) {
 export function FluxAnime() {
   const { ref, joue, reduit, pause, basculer, evenements } = useLecture<HTMLDivElement>();
   const lancer = usePoints(ref, joue);
-  const [cartes, setCartes] = useState<Carte[]>(depart);
+  // Nombre de cartes déjà montrées : la liste affiche les 4 dernières. Une demande interrompue par une pause
+  // est complétée d'un coup à la reprise, pour que ses 3 cartes restent ensemble.
+  const [montrees, setMontrees] = useState(3);
+  const [anime, setAnime] = useState(false);
   const [actif, setActif] = useState<number | null>(null);
-  const k = useRef(1);
-  const id = useRef(3);
+  const compte = useRef(3);
 
   useEffect(() => {
     if (!joue) return;
     const minuteurs: number[] = [];
     const plus = (ms: number, fn: () => void) => minuteurs.push(window.setTimeout(fn, ms));
+    const montrer = (n: number) => {
+      compte.current = n;
+      setMontrees(n);
+    };
 
     function demande() {
-      const n = k.current++;
-      const d = f.demandes[n % f.demandes.length];
+      const base = Math.ceil(compte.current / 3) * 3;
+      if (base !== compte.current) montrer(base);
+      const d = f.demandes[(base / 3) % f.demandes.length];
+      setAnime(true);
       setActif(d.source);
       lancer(d.source);
-      const nouvelles = cartesDe(n, id.current);
-      id.current += 3;
-      nouvelles.forEach((c, j) => {
-        plus(DUREE_POINT + j * 380, () => {
-          setCartes((cs) => {
-            let suite: Carte[] = [...cs, { ...c, etat: "entre" }];
-            const visibles = suite.filter((x) => x.etat !== "sort");
-            if (visibles.length > MAX_CARTES) {
-              const vieille = visibles[0].id;
-              suite = suite.map((x) => (x.id === vieille ? { ...x, etat: "sort" } : x));
-            }
-            return suite;
-          });
-          plus(30, () => setCartes((cs) => cs.map((x) => (x.id === c.id ? { ...x, etat: "pose" } : x))));
-          plus(450, () => setCartes((cs) => cs.filter((x) => x.etat !== "sort")));
-        });
-      });
+      [1, 2, 3].forEach((j) => plus(DUREE_POINT + (j - 1) * 380, () => montrer(base + j)));
       plus(DUREE_POINT + 200, () => setActif(null));
     }
 
-    plus(500, demande);
+    plus(400, demande);
     const boucle = window.setInterval(demande, PAS);
     return () => {
       window.clearInterval(boucle);
       minuteurs.forEach((m) => window.clearTimeout(m));
     };
   }, [joue, lancer]);
+
+  // Défilement doux des cartes (FLIP) : chaque carte part de son ancienne place et glisse vers la nouvelle.
+  const liste = useRef<HTMLOListElement>(null);
+  const places = useRef(new Map<string, number>());
+  useLayoutEffect(() => {
+    const ol = liste.current;
+    if (!ol) return;
+    const avant = places.current;
+    const apres = new Map<string, number>();
+    ol.querySelectorAll<HTMLElement>("[data-cle]").forEach((el) => {
+      const top = el.offsetTop;
+      apres.set(el.dataset.cle!, top);
+      const ancien = avant.get(el.dataset.cle!);
+      if (anime && ancien !== undefined && ancien !== top) {
+        el.animate([{ transform: `translateY(${ancien - top}px)` }, { transform: "translateY(0)" }], { duration: 400, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+      }
+    });
+    places.current = apres;
+  }, [montrees, anime]);
+
+  const visibles = Array.from({ length: Math.min(MAX_CARTES, montrees) }, (_, i) => carte(montrees - Math.min(MAX_CARTES, montrees) + i));
 
   return (
     <div ref={ref} {...evenements} className={cn("relative", !reduit && "flux-joue", !joue && "flux-pause")}>
@@ -188,9 +199,9 @@ export function FluxAnime() {
           </p>
         </div>
 
-        <ol className="flex min-h-[19rem] flex-col justify-end gap-2.5">
-          {cartes.map((c) => (
-            <CarteFlux key={c.id} c={c} />
+        <ol ref={liste} className="flex min-h-[19rem] flex-col justify-end gap-2.5">
+          {visibles.map((c) => (
+            <CarteFlux key={c.id} c={c} anime={anime} />
           ))}
         </ol>
       </div>
