@@ -1,6 +1,47 @@
-# Landing Bebop 360 : rapport de construction
+# Landing Beabop : rapport de construction
 
 Construite le 2026-12-08 d'après `PROMPT.md`, refaite le 2026-12-13 d'après `brief/PROMPT.md` (refonte D111 « Le tableau aimanté », assistant livré, Chantiers et SAV). Next.js 16.5 (App Router, export statique), Tailwind 4, composants shadcn/ui, Motion, Lucide, Plus Jakarta Sans en local.
+
+## Mise à jour « Beabop » (2026-12-13, `brief/maj-2026-12/`)
+
+**Marque.** Le produit s'appelle Beabop partout (`config.nom`), `siteUrl` = `https://beabop.fr`, `urlAppli` = `https://app.beabop.fr`.
+Logo horizontal fourni (en-tête, pied de page, menu mobile : 28 px, `alt="Beabop"`, lien vers `#accueil`, zone de 44 px),
+favicon `src/app/icon.svg`, `favicon.ico`, `apple-icon.png`, manifeste, image de partage `public/og-beabop.png`.
+`grep -riE "bebop|crm ?360" src public` ne renvoie rien. Avec le domaine, la landing est indexable (SEO Lighthouse 100) et le sitemap
+liste `/`, `/mentions-legales` et `/confidentialite`.
+
+**Où sont les animations** (code dans `src/components/landing/animations/`) :
+
+| # | Animation | Emplacement | Fichier |
+|---|---|---|---|
+| 1 | Tableau des affaires qui avance seul | Héros de la landing, à la place de la capture ; `pipeline-tableau-pc.png` et `pipeline-a-faire-mobile.png` passent dans la section Affaires | `TableauAnime.tsx` |
+| 2 | Toutes les demandes convergent vers Beabop | Nouvelle bande nuit `#demandes`, juste avant la section Affaires | `FluxAnime.tsx` |
+| 3 | Le site qui se construit, la demande qui arrive dans Beabop | Héros de `/leads` | `SiteAnime.tsx` |
+| 4 | Tri par l'équipe, demande retenue ou écartée | Bande nuit `#tri` de `/leads` | `TriAnime.tsx` |
+
+Communes : `useLecture.ts` (IntersectionObserver, pause au survol et au focus, mouvement réduit), `BoutonLecture.tsx` (pause/lecture 44 px),
+`convergence.tsx` (traits et points lumineux en SMIL, figés par `pauseAnimations()`). Seuls `transform` et `opacity` sont animés ;
+ni Lottie ni vidéo. Le dessin est `aria-hidden`, une phrase équivalente est lue. Au rendu serveur, sans JS et avec mouvement réduit,
+l'état final fixe est affiché, sans bouton. Poids : 2,8 à 3,4 Ko de JS compressé par animation.
+
+Les captures `fiche-affaire-pc.png` et `nouvelle-demande-mobile.png` ne sont plus affichées (gardées dans `public/assets/captures/`).
+
+**Page cachée `/leads`** (« Beabop Leads ») : héros, proposition 1 (le site), proposition 2 (le tri, bande nuit), comment on travaille,
+5 questions, formulaire « Être rappelé » (même composant que la démo, `type: "leads"` ; nom, entreprise, téléphone, métier, zone,
+message facultatif ; mention RGPD). Textes dans `content/leads.ts`, tirés du document de l'offre, sans prix, sans chiffre de résultat,
+sans score ni SMS automatique : la page dit que le tri est fait par l'équipe. `noindex, nofollow`, absente du sitemap,
+aucun lien depuis la landing ; ses textes sont dans un module à part et ne partent pas dans le JS de la landing.
+
+**Contrôles (2026-12-13)** : `tsc`, lint et build sans erreur (seuls avertissements : les 6 captures attendues et le formulaire non branché,
+déjà connus). `scripts/verifier.cjs` tout vert, avec les nouveaux tests : axe 0 violation sur `/` et `/leads` à 390 et 1 440 px,
+cibles de 44 px et pas de débordement de 320 à 1 440 px sur les deux pages, chaque animation tourne à l'écran, s'arrête hors écran,
+au survol et au bouton pause, reste fixe avec mouvement réduit ; `/leads` noindex, hors sitemap, sans lien.
+Lighthouse mobile, deux passages : `/` Performance 92 et 91, Accessibilité 100, Bonnes pratiques 100, SEO 100 (LCP 2,6 et 3,3 s : le titre,
+attendu derrière le JS d'hydratation) ; `/leads` Performance 97 et 98, Accessibilité 100, Bonnes pratiques 100, SEO 66 (voulu : noindex).
+Captures : `docs/captures-finales/page-390.jpg`, `page-768.jpg`, `page-1440.jpg`, `leads-390.jpg`, `leads-1440.jpg`.
+
+**Reste à faire** : les 6 captures attendues (voir le README) ; le branchement des formulaires (webhook ou e-mail) ; les mentions légales ;
+la durée de création d'un site si on veut l'écrire (`dureeSiteJours`) ; envoyer le lien `/leads` aux prospects une fois la page en ligne.
 
 ## Mise à jour du 2026-12-13
 
@@ -73,15 +114,16 @@ Captures finales : `docs/captures-finales/` (pages entières à 390, 768 et 1 44
 |---|---|---|
 | 1 | Structure des tarifs, engagement, essai, frais, utilisateur en plus | Tableau du § 5, tous les prix « Prix à venir » |
 | 2 | Accord écrit du témoignage des Fenêtres du Midi | `temoignages: []`, S12 non rendue |
-| 3 | Adresse de l'appli | `urlAppli: null`, « Se connecter » masqué |
+| 3 | Adresse de l'appli | Réglé : `urlAppli: "https://app.beabop.fr"`, « Se connecter » affiché |
 | 4 | Mesure d'audience | Aucune, aucun cookie, aucun bandeau |
-| 5 | Domaine et e-mail de contact | `siteUrl: null` (noindex), `emailContact: null` |
+| 5 | Domaine et e-mail de contact | Domaine réglé (`siteUrl: "https://beabop.fr"`, la landing est indexable) ; `emailContact: null` |
 | 6 | Webhook du formulaire | Rien : « L'envoi n'est pas encore branché. » (avertissement à la construction) |
 | 7 | Durée et forme de la démo | 20 minutes, « sur votre téléphone » |
 | 8 | Mentions légales | Champs `[À compléter : …]`, alerte « Texte provisoire » |
 | 9 | Relecture juridique | Textes du § 5, `afficherBientot: true`, aucune date d'échéance |
-| 10 | Nom définitif | `config.nom = "Bebop 360"` |
-| 11 | Page de l'agence | `urlAgence: null`, ligne et lien masqués |
+| 10 | Nom définitif | Réglé : `config.nom = "Beabop"` |
+| 11 | Page de l'agence | `urlAgence: null`, ligne et lien masqués ; `/leads` existe mais n'est liée nulle part |
+| 14 | Durée de création d'un site (`/leads`) | `dureeSiteJours: null` : « Prêt en quelques jours », FAQ « Nous en parlons à l'appel » |
 | 12 | Photos réelles sous licence | Captures seules, pas de comparateur |
 | 13 | Liaison ChatGPT essayée et consignée ? | `chatgptEssaye: false` : la page ne nomme que Claude |
 

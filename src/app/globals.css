@@ -94,6 +94,7 @@
 }
 @utility tabular { font-variant-numeric: tabular-nums; }
 /* Fondu de 48 px au bord droit d'un conteneur qui défile (seule exception aux aplats). */
+@utility sans-barre { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 @utility fondu-bord { mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
 
 @layer base {
@@ -143,3 +144,26 @@
    Avec JS, un contenu fermé est masqué. Sans JS, tout est ouvert et les boutons « Voir » disparaissent. */
 html.js .accordeon-contenu[data-state="closed"], html.js .collapsible-contenu[data-state="closed"] { display: none; }
 html:not(.js) [data-slot="collapsible-trigger"] { display: none; }
+
+/* Animations en boucle (tableau des affaires, flux des demandes) : seulement transform et opacity. */
+.carte-tableau::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 14px 28px rgba(27, 33, 51, 0.18); opacity: 0; transition: opacity 220ms ease-out; pointer-events: none; }
+.carte-tableau[data-leve]::after { opacity: 1; }
+.halo-respire, .anneau-tourne, .centre-accueil { transform-box: fill-box; transform-origin: center; }
+.halo-respire { opacity: 0.22; }
+.flux-carte { transition: opacity 400ms ease-out, transform 400ms var(--ease-out-expo); }
+.flux-carte[data-etat="entre"] { opacity: 0; transform: translateY(10px); }
+.flux-carte[data-etat="sort"] { opacity: 0; transform: translateY(-6px); }
+.centre-accueil { transition: transform 300ms var(--ease-out-expo); }
+.centre-actif { transform: scale(1.06); }
+@keyframes respire { 0%, 100% { opacity: 0.16; transform: scale(0.92); } 50% { opacity: 0.32; transform: scale(1.06); } }
+@keyframes tourne { to { transform: rotate(360deg); } }
+.flux-joue .halo-respire { animation: respire 4s ease-in-out infinite; }
+.flux-joue .anneau-tourne { animation: tourne 24s linear infinite; }
+.flux-pause .halo-respire, .flux-pause .anneau-tourne { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .flux-carte, .centre-accueil, .carte-tableau, .carte-tableau::after { transition: none; }
+}
+@utility fond-grille {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

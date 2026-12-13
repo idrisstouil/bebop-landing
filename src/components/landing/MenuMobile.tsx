@@ -5,6 +5,7 @@ import { ArrowRight, X } from "lucide-react";
 import { config } from "@content/config";
 import { t } from "@/lib/contenu";
 import { Button } from "@/components/ui/button";
+import { Logo } from "./Logo";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 
 const n = t.nav;
@@ -61,7 +62,9 @@ export function MenuMobile({
       className="px-page pb-[max(16px,env(safe-area-inset-bottom))]"
     >
       <div className="flex h-14 shrink-0 items-center justify-between border-b border-line md:h-16">
-        <SheetTitle className="text-xl font-extrabold">{n.nom}</SheetTitle>
+        <SheetTitle>
+          <Logo />
+        </SheetTitle>
         <SheetDescription className="sr-only">{n.titreMenu}</SheetDescription>
         <SheetClose asChild>
           <Button variant="ghost">

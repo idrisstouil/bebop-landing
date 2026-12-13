@@ -7,6 +7,7 @@ import { config } from "@content/config";
 import { t } from "@/lib/contenu";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Logo } from "./Logo";
 
 // Le menu (Dialog Radix) n'est chargé qu'au premier appui : rien sur la page tant qu'il n'est pas ouvert.
 const MenuMobile = dynamic(() => import("./MenuMobile").then((m) => m.MenuMobile), { ssr: false });
@@ -49,8 +50,8 @@ export function Nav({ accueil = true }: { accueil?: boolean }) {
         {n.evitement}
       </a>
       <div className="flex h-14 items-center justify-between gap-4 md:h-16">
-        <a href={`${prefixe}#accueil`} className="-ml-1 flex h-11 items-center px-1 text-xl leading-none font-extrabold text-ink">
-          {n.nom}
+        <a href={`${prefixe}#accueil`} className="-ml-1 flex h-11 min-w-11 items-center rounded-control px-1">
+          <Logo />
         </a>
 
         <nav aria-label={n.ariaNav} className="hidden xl:block">

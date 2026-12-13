@@ -5,6 +5,7 @@ import { DemoSection } from "@/components/landing/DemoSection";
 import { Faq } from "@/components/landing/Faq";
 import { Footer } from "@/components/landing/Footer";
 import { Affaires, Avis, Devis, Showroom } from "@/components/landing/Fonctionnalites";
+import { Demandes } from "@/components/landing/Demandes";
 import { Hero } from "@/components/landing/Hero";
 import { JsonLd } from "@/components/landing/JsonLd";
 import { ModuleBand } from "@/components/landing/ModuleBand";
@@ -25,6 +26,7 @@ export default function Page() {
         <ModuleBand />
         <Parcours />
         <Assistant />
+        <Demandes />
         <Affaires />
         <Devis />
         <Showroom />

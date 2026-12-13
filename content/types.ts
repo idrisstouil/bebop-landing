@@ -10,7 +10,8 @@ export type IconName =
   | "clock" | "wrench" | "qr-code" | "bell" | "sun" | "hand" | "wifi-off" | "monitor"
   | "lock" | "user-check" | "users" | "shield" | "leaf" | "message-square-text"
   | "hard-hat" | "receipt" | "hand-coins" | "user-round" | "map-pin" | "info"
-  | "calendar-days" | "signature" | "camera" | "clipboard-paste" | "tags" | "chart-column" | "calendar-clock";
+  | "calendar-days" | "signature" | "camera" | "clipboard-paste" | "tags" | "chart-column" | "calendar-clock"
+  | "megaphone" | "search" | "globe" | "filter" | "circle-check";
 
 /** Teintes de l'appli (§ 4.1) : chaque module, chaque étape a la sienne, toujours avec son mot. */
 export type Teinte =

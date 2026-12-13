@@ -1,9 +1,9 @@
 import { assistantsExternes, config } from "./config";
 import { nombreModules } from "./modules";
-import type { Capture, Fait, Faq, LigneTarif, Teinte } from "./types";
+import type { Capture, Fait, Faq, IconName, LigneTarif, Teinte } from "./types";
 
 // Tous les textes de la page. Écrits avec des espaces normales : typo() pose les insécables au rendu.
-// Chaque « Bebop 360 » s'écrit avec ${config.nom}.
+// Chaque « Beabop » s'écrit avec ${config.nom}.
 
 const nom = config.nom;
 const C = "/assets/captures/";
@@ -80,8 +80,6 @@ export const fr = {
     appui: "Pensé pour la camionnette, utilisable au bureau.",
     boutonPrincipal: "Demander une démo",
     boutonSecondaire: "Voir le parcours en 6 étapes",
-    navigateur: captures.pipelineTableauPc,
-    telephone: captures.pipelineAFaireMobile,
   },
 
   vedettes: {
@@ -199,6 +197,66 @@ export const fr = {
     },
   },
 
+  // Animations (mise à jour Beabop) : textes et données fictives d'exemple.
+  animations: {
+    flux: {
+      titre: "Toutes vos demandes arrivent au même endroit.",
+      lead: `D'où qu'elle vienne, la demande devient une affaire dans ${nom} et le rappel est noté dans « À faire ». Votre site l'envoie tout seul ; un appel ou un message se colle en 3 tapotements.`,
+      pastille: "Une demande · une affaire · un rappel",
+      equivalent: "Exemple : une demande arrive de votre site, l'affaire est créée et le rappel est noté dans À faire.",
+      sources: [
+        { icone: "megaphone", libelle: "Facebook · Instagram" },
+        { icone: "search", libelle: "Google" },
+        { icone: "map-pin", libelle: "Fiche Google" },
+        { icone: "globe", libelle: "Votre site" },
+        { icone: "phone", libelle: "Appel ou bouche-à-oreille" },
+      ] as { icone: IconName; libelle: string }[],
+      // Ordre d'arrivée des demandes : source (index ci-dessus) et travaux. Exemples fictifs.
+      demandes: [
+        { source: 3, travaux: "6 fenêtres" },
+        { source: 0, travaux: "Porte d'entrée alu" },
+        { source: 4, travaux: "PAC air-eau" },
+        { source: 1, travaux: "Volets roulants" },
+        { source: 2, travaux: "Baie coulissante" },
+      ],
+      nouvelle: "Nouvelle demande",
+      accuse: "Accusé de réception envoyé au client",
+      aFaire: "À faire : rappeler maintenant",
+      debut: 8 * 60 + 42,
+    },
+    pause: "Mettre l'animation en pause",
+    lecture: "Relancer l'animation",
+    tableau: {
+      titre: "Affaires · Menuiseries Durand",
+      illustratif: "exemple illustratif",
+      onglets: ["Tableau", "Liste"],
+      equivalent: "Exemple : les affaires avancent d'une étape à l'autre, de la nouvelle demande au devis signé, avec le nombre et le total de chaque colonne.",
+      colonnes: [
+        { nom: "Nouvelle demande", teinte: "ciel" },
+        { nom: "Contacté", teinte: "bleuet" },
+        { nom: "Visite technique", teinte: "violet" },
+        { nom: "Devis envoyé", teinte: "soleil" },
+        { nom: "Signé", teinte: "menthe" },
+      ] as { nom: string; teinte: Teinte }[],
+      // Clients et montants fictifs. Aucun score : l'appli n'en a pas.
+      cartes: [
+        { client: "Mme Faure", travaux: "6 fenêtres PVC", montant: 6110 },
+        { client: "M. Laurent", travaux: "Porte d'entrée alu", montant: 3240 },
+        { client: "Mme Roux", travaux: "PAC air-eau", montant: 11800 },
+        { client: "M. Petit", travaux: "Volets roulants", montant: 2950 },
+        { client: "Mme Garcia", travaux: "Baie coulissante alu", montant: 4380 },
+        { client: "M. Blanc", travaux: "4 fenêtres alu", montant: 5620 },
+        { client: "Mme Lefèvre", travaux: "Porte de garage", montant: 2780 },
+        { client: "M. Mercier", travaux: "Fenêtres et volets", montant: 8420 },
+        { client: "Mme Chevalier", travaux: "Isolation des combles", montant: 3960 },
+        { client: "M. Girard", travaux: "Portail alu", montant: 4150 },
+        { client: "Mme Bonnet", travaux: "3 fenêtres bois", montant: 4870 },
+        { client: "M. Perrin", travaux: "PAC air-air", montant: 7300 },
+        { client: "Mme Moulin", travaux: "Volets battants", montant: 2340 },
+      ],
+    },
+  },
+
   affaires: {
     titre: "Chaque matin, vous savez qui rappeler.",
     lead: "Aucune demande oubliée : qui rappeler, qui relancer, où poser demain, tout est dans « À faire » à l'ouverture.",
@@ -209,8 +267,8 @@ export const fr = {
       { icone: "folder-open", titre: "Tout le dossier sur la fiche.", texte: "Client, adresse, photos, documents, historique, et le détail du métrage, écrit ou dicté." },
     ] as Fait[],
     scene: "Un client vous appelle à 18 h pendant que vous êtes sur un toit. Le soir, « À faire » affiche « Rappeler, maintenant » avec son numéro. Un tapotement pour appeler, un pour noter « Joint ». Le lendemain, la visite est dans la liste du jour.",
-    navigateur: captures.ficheAffairePc,
-    telephone: captures.nouvelleDemandeMobile,
+    navigateur: captures.pipelineTableauPc,
+    telephone: captures.pipelineAFaireMobile,
   },
 
   devis: {

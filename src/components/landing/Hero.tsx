@@ -1,7 +1,7 @@
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { t } from "@/lib/contenu";
 import { Button } from "@/components/ui/button";
-import { Appareils } from "./DeviceFrame";
+import { TableauAnime } from "./animations/TableauAnime";
 
 const h = t.hero;
 const i = (n: number) => ({ "--i": n }) as React.CSSProperties;
@@ -44,16 +44,8 @@ export function Hero() {
             {h.appui}
           </p>
         </div>
-        <div className="col-span-4 -mb-px h-[400px] overflow-hidden md:col-span-8 md:h-auto md:overflow-visible xl:col-span-7">
-          <Appareils
-            animer
-            surH
-            navigateur={h.navigateur}
-            telephone={h.telephone}
-            telephoneMobile={240}
-            priorite="les-deux"
-            navigateurSizes="(min-width: 1280px) 680px, (min-width: 768px) 90vw, 1px"
-          />
+        <div className="entree-visuel col-span-4 pb-12 md:col-span-8 md:pb-0 xl:col-span-7" style={i(0)}>
+          <TableauAnime surH />
         </div>
       </div>
     </section>
