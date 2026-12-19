@@ -25,10 +25,12 @@ export const EMAIL_CONTACT = "contact.beabop@gmail.com";
 /**
  * Envoi des formulaires par FormSubmit (formsubmit.co), sans serveur ni SMTP.
  * À FAIRE APRÈS L'ACTIVATION : au premier envoi, FormSubmit écrit à contact.beabop@gmail.com ; Idriss clique
- * sur le lien d'activation. FormSubmit donne alors une adresse alias aléatoire : remplacer l'e-mail en clair
- * ci-dessous par cet alias (https://formsubmit.co/<alias>), pour ne plus exposer l'adresse aux robots.
+ * sur le lien d'activation. FormSubmit donne alors une adresse alias aléatoire. Pour ne plus exposer l'adresse
+ * aux robots, mettre l'adresse complète (https://formsubmit.co/<alias>) dans la variable d'environnement
+ * NEXT_PUBLIC_FORM_ENDPOINT (sur Vercel : Settings, Environment Variables), puis redéployer.
+ * Sans cette variable, l'e-mail en clair ci-dessous est utilisé.
  */
-export const FORM_ENDPOINT = `https://formsubmit.co/${EMAIL_CONTACT}`;
+export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || `https://formsubmit.co/${EMAIL_CONTACT}`;
 
 export const config = {
   nom: "Beabop", // Nom de marque (D121). Jamais écrit en dur ailleurs.
