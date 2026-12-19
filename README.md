@@ -22,10 +22,11 @@ npm run serve
 
 ## Activer les formulaires (FormSubmit)
 
-1. Mettre le site en ligne, puis envoyer une première fois n'importe quel formulaire.
+1. Envoyer une première fois n'importe quel formulaire du site en ligne.
 2. FormSubmit envoie un e-mail d'activation à `contact.beabop@gmail.com` : cliquer sur le lien.
-3. FormSubmit donne ensuite une adresse alias aléatoire. La mettre à la place de l'e-mail dans `FORM_ENDPOINT`
-   (`content/config.ts`, commentaire « À FAIRE APRÈS L'ACTIVATION »), puis `npm run build` et redéployer.
+3. FormSubmit donne ensuite une adresse alias aléatoire. Sur Vercel : Settings, Environment Variables, ajouter
+   `NEXT_PUBLIC_FORM_ENDPOINT` = `https://formsubmit.co/<alias>` (Production et Preview), puis redéployer
+   (Deployments, « Redeploy »). Aucun changement de code. Sans cette variable, l'e-mail en clair est utilisé.
 
 Après l'envoi, FormSubmit renvoie le visiteur sur `https://beabop.fr/merci`.
 

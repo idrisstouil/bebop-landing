@@ -61,7 +61,7 @@ Aucun `aggregateRating`, aucune `offers`.
 
 Cinq formulaires HTML qui postent vers `FORM_ENDPOINT = https://formsubmit.co/contact.beabop@gmail.com` (marchent sans JS) : Contact (pied de page), Demander une démo (`#demo`), Devenir fournisseur partenaire (`/espace-fournisseur#devenir-fournisseur`), et ceux déjà là (prévenu des prix, `/leads`). Chacun : `_subject` propre, `_next` → `https://beabop.fr/merci`, `_template=table`, `_captcha` laissé actif, champ piège `_honey`, case d'accord obligatoire, mention RGPD avec lien vers la politique de l'appli, lien `mailto:` de secours. Les cases cochées arrivent en champs séparés (« À améliorer : Devis » = Oui).
 
-**Activation** : après la mise en ligne, envoyer un formulaire une fois ; cliquer le lien reçu sur contact.beabop@gmail.com ; remplacer l'e-mail par l'alias donné par FormSubmit dans `content/config.ts` (commentaire en place), rebuild.
+**Activation** : après la mise en ligne, envoyer un formulaire une fois ; cliquer le lien reçu sur contact.beabop@gmail.com ; mettre l'adresse avec l'alias (`https://formsubmit.co/<alias>`) dans la variable `NEXT_PUBLIC_FORM_ENDPOINT` sur Vercel, puis redéployer.
 
 ### Captures manquantes (panneau du module affiché en attendant)
 
