@@ -9,6 +9,7 @@ import { Demandes } from "@/components/landing/Demandes";
 import { Hero } from "@/components/landing/Hero";
 import { JsonLd } from "@/components/landing/JsonLd";
 import { ModuleBand } from "@/components/landing/ModuleBand";
+import { Catalogues, Emails, Fabricant } from "@/components/landing/Nouveautes";
 import { Nav } from "@/components/landing/Nav";
 import { Parcours } from "@/components/landing/Parcours";
 import { Pricing } from "@/components/landing/Pricing";
@@ -29,11 +30,14 @@ export default function Page() {
         <Demandes />
         <Affaires />
         <Devis />
+        <Catalogues />
+        <Emails />
         <Showroom />
         <Avis />
         <AllModules />
         <Chantiers />
         <Sav />
+        <Fabricant />
         <Confiance />
         <Testimonials />
         <Pricing />

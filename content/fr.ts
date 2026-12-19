@@ -1,4 +1,4 @@
-import { assistantsExternes, config } from "./config";
+import { appLiens, assistantsExternes, config } from "./config";
 import { nombreModules } from "./modules";
 import type { Capture, Fait, Faq, IconName, LigneTarif, Teinte } from "./types";
 
@@ -22,35 +22,48 @@ export const captures = {
   avisQrMobile: { src: `${C}avis-qr-mobile.png`, alt: "QR code plein écran à montrer au client pour qu'il laisse son avis Google." },
   ficheAffaireJournalPc: { src: `${C}fiche-affaire-journal-pc.png`, alt: "Fiche d'une affaire sur ordinateur : action du moment, devis et projet à gauche, journal daté de tout ce qui s'est passé à droite." },
   ficheAffaireMobile: { src: `${C}fiche-affaire-mobile.png`, alt: "Fiche d'une affaire sur téléphone : gros boutons Appeler, SMS et Itinéraire, puis l'action du jour." },
+  ficheAffaireJournalMobile: { src: `${C}fiche-affaire-journal-mobile.png`, alt: "Journal d'une affaire sur téléphone : demande reçue, client joint, visite faite, étape changée, note ajoutée." },
+  pipelineAFairePc: { src: `${C}pipeline-a-faire-pc.png`, alt: "Écran À faire sur ordinateur : rappels en retard, rappels du moment, visites et devis à relancer de la journée, avec un bouton Appeler." },
+  pipelineTableauMobile: { src: `${C}pipeline-tableau-mobile.png`, alt: "Tableau des affaires sur téléphone : colonne Nouvelle demande avec le montant estimé et la date de rappel de chaque client." },
+  nouvelleDemandePc: { src: `${C}nouvelle-demande-pc.png`, alt: "Panneau Nouvelle demande sur ordinateur : coller le texte reçu, téléphone, nom, commune, e-mail et souhait du client, message d'accueil coché." },
+  devisEditeurMobile: { src: `${C}devis-editeur-mobile.png`, alt: "Ligne d'un devis sur téléphone : pièce, désignation, largeur et hauteur en millimètres, quantité, prix unitaire HT." },
+  devisTotauxPc: { src: `${C}devis-totaux-pc.png`, alt: "Totaux d'un devis : total HT, TVA à 5,5 % et à 10 % calculées ligne par ligne, total TTC, boutons Aperçu et Envoyer." },
+  devisTotauxMobile: { src: `${C}devis-totaux-mobile.png`, alt: "Totaux d'un devis sur téléphone : TVA à 5,5 % et à 10 %, total TTC et bouton Envoyer." },
+  avisActivationPc: { src: `${C}avis-activation-pc.png`, alt: "Écran Vos demandes d'avis : le message que reçoit le client avec le lien vers la fiche Google, et le bouton pour activer les demandes." },
+  avisActivationMobile: { src: `${C}avis-activation-mobile.png`, alt: "Activation des demandes d'avis sur téléphone : le texte de l'e-mail envoyé au client après le chantier." },
+  avisFicheRecuPc: { src: `${C}avis-fiche-recu-pc.png`, alt: "Fiche d'un chantier réceptionné : avis reçu le 07/12, les rappels sont arrêtés, l'appli ne montre pas la note." },
+  avisFicheRecuMobile: { src: `${C}avis-fiche-recu-mobile.png`, alt: "Bloc Avis d'un chantier sur téléphone : avis reçu, rappels arrêtés, bouton Montrer le QR." },
+  showroomCataloguePc: { src: `${C}showroom-catalogue-pc.png`, alt: "Catalogue du Showroom sur ordinateur : vos produits et leurs teintes, prêts à montrer sur la photo du client." },
+  vitrineResultatPc: { src: `${C}vitrine-resultat-pc.png`, alt: "Visuel avant et après de la façade avec les nouvelles fenêtres, sur ordinateur. Visuel indicatif généré par IA, non contractuel." },
+  chantierPlanningPc: { src: `${C}chantier-planning-pc.png`, alt: "Planning des poses de la semaine : chaque jour, les chantiers avec la commune, les travaux, le créneau et les poseurs, et l'état de la date prévenue au client." },
+  chantierPvMobile: { src: `${C}chantier-pv-mobile.png`, alt: "PV de réception sur téléphone : le client écrit son nom et signe au doigt dans le cadre." },
+  chantierPvReserveMobile: { src: `${C}chantier-pv-reserve-mobile.png`, alt: "Réception avec réserves sur téléphone : la réserve est décrite et sa photo est jointe." },
+  savFichePc: { src: `${C}sav-fiche-pc.png`, alt: "Fiche d'un SAV : ce que le client a écrit, ses photos, le classement Réglage et Sous garantie choisi par l'artisan, les notes et le journal." },
+  savFormulaireMobile: { src: `${C}sav-formulaire-mobile.png`, alt: "Formulaire SAV que le client ouvre en scannant le QR : il décrit son problème et ajoute ses photos." },
+  assistantChatMobile: { src: `${C}assistant-chat-mobile.png`, alt: "Conversation avec l'assistant sur téléphone : il propose de créer une demande, « Proposition, pas encore enregistrée », avec les boutons Confirmer et Annuler." },
+  assistantOutilsPc: { src: `${C}assistant-outils-pc.png`, alt: "Écran Ce que l'IA peut faire : le compte à utiliser, l'adresse du serveur MCP à copier, les IA reliées et les outils de l'assistant module par module." },
 } satisfies Record<string, Capture>;
 
-// Captures attendues (§ 9.2) : pas encore livrées. Tant qu'un fichier manque, la section montre son remplaçant.
+// Captures attendues (mise à jour v3) : pas encore livrées. Tant qu'un fichier manque, son emplacement montre
+// le panneau du module (jamais une fausse interface), et la construction le signale.
 export const capturesAttendues = {
-  chantierPlanningPc: { src: `${C}chantier-planning-pc.png`, alt: "Planning des poses de la semaine : chaque jour, les chantiers avec leur commune, leur créneau et l'équipe de pose." },
-  chantierPvMobile: { src: `${C}chantier-pv-mobile.png`, alt: "PV de réception sur téléphone : le client lit le texte, une réserve est notée avec sa photo, il signe au doigt." },
-  savFichePc: { src: `${C}sav-fiche-pc.png`, alt: "Fiche d'un SAV : le chantier rattaché, le classement Réglage et Sous garantie choisi par l'artisan, les photos envoyées par le client." },
-  savFormulaireMobile: { src: `${C}sav-formulaire-mobile.png`, alt: "Formulaire de déclaration d'un SAV sur téléphone : le client décrit son souci et ajoute ses photos." },
-  assistantChatMobile: { src: `${C}assistant-chat-mobile.png`, alt: "Conversation avec l'assistant sur téléphone : il répond avec les poses de la semaine et propose un SAV à confirmer." },
-  assistantOutilsPc: { src: `${C}assistant-outils-pc.png`, alt: "Écran Ce que l'IA peut faire : les outils de l'assistant module par module, et les étapes pour relier votre IA." },
+  fournisseursRecherchePc: { src: `${C}fournisseurs-recherche-pc.png`, alt: "Page Fournisseurs : un produit configuré avec ses cotes et ses options, son prix d'achat et le prix de vente calculé avec le coefficient de l'artisan." },
+  fournisseursDevisLignePc: { src: `${C}fournisseurs-devis-ligne-pc.png`, alt: "Devis avec une ligne ajoutée depuis le catalogue du fournisseur : le client ne verra que le prix de vente." },
+  fournisseurImportPointsPc: { src: `${C}fournisseur-import-points-pc.png`, alt: "Espace fournisseur : les points à vérifier après la lecture du tarif par l'IA, avant publication." },
+  emailsRecusListeMobile: { src: `${C}emails-recus-liste-mobile.png`, alt: "Liste des e-mails reçus sur téléphone, classés : nouvelle demande, client connu, devis fournisseur, réclamation." },
+  emailsRecusPropositionPc: { src: `${C}emails-recus-proposition-pc.png`, alt: "Un e-mail reçu ouvert, avec la proposition « Créer l'affaire » à valider par l'artisan." },
+  relanceAFaireMobile: { src: `${C}relance-a-faire-mobile.png`, alt: "Relance de devis préparée dans « À faire », prête à relire et à envoyer." },
+  pointDuMatinEmailMobile: { src: `${C}point-du-matin-email-mobile.png`, alt: "E-mail « Votre journée » reçu à 7 h : rappels du jour, poses de la semaine, devis à relancer, SAV ouverts." },
 } satisfies Record<string, Capture>;
 
 /** Remplaçant « panneau du module » (§ 4.6) : jamais de fausse interface. */
 export type PanneauModule = { icone: Fait["icone"]; teinte: Teinte; titre: string; lignes: string[] };
 
-const editeurNom = config.editeur.raisonSociale ?? nom;
-
-const mentionRgpdDemo = config.emailContact
-  ? `${editeurNom} utilise ces informations seulement pour vous rappeler au sujet de la démo. Elles sont gardées 3 ans au plus après notre dernier échange. Vous pouvez les consulter, les corriger ou les faire effacer en écrivant à ${config.emailContact}. En savoir plus :`
-  : `${editeurNom} utilise ces informations seulement pour vous rappeler au sujet de la démo. Elles sont gardées 3 ans au plus après notre dernier échange. Vous pouvez les consulter, les corriger ou les faire effacer en nous écrivant depuis la page Confidentialité. En savoir plus :`;
-
-const mentionRgpdPrix = config.emailContact
-  ? `${editeurNom} utilise votre e-mail seulement pour vous prévenir de la publication des prix. Il est gardé jusqu'à cette publication. Vous pouvez le consulter, le corriger ou le faire effacer en écrivant à ${config.emailContact}. En savoir plus :`
-  : `${editeurNom} utilise votre e-mail seulement pour vous prévenir de la publication des prix. Il est gardé jusqu'à cette publication. Vous pouvez le consulter, le corriger ou le faire effacer en nous écrivant depuis la page Confidentialité. En savoir plus :`;
 
 export const fr = {
   meta: {
     title: `${nom} : logiciel 360 pour les artisans du bâtiment`,
-    description: "Demandes, devis dictés à la voix, Showroom IA, planning des poses, avis Google et SAV : un seul outil pour votre entreprise du bâtiment, sur votre téléphone. Vous validez tout.",
+    description: "Le CRM des artisans du bâtiment : demandes, devis, relances, prix fournisseurs, chantiers, SAV et avis Google, sur téléphone et PC. Vous validez tout.",
     navigateurAdresse: nom,
   },
 
@@ -60,11 +73,12 @@ export const fr = {
     liens: [
       { label: "Fonctionnalités", href: "#modules" },
       { label: "Assistant IA", href: "#assistant" },
-      { label: "Showroom IA", href: "#showroom" },
+      { label: "Fournisseurs", href: "/espace-fournisseur" },
       { label: "Tarifs", href: "#tarifs" },
-      { label: "FAQ", href: "#faq" },
     ],
     seConnecter: "Se connecter",
+    creerCompte: "Créer un compte",
+    creerCompteAppui: "Nous activons votre accès, vous recevez un lien par e-mail.",
     demo: "Demander une démo",
     demoCourt: "Démo",
     ouvrirMenu: "Ouvrir le menu",
@@ -79,7 +93,8 @@ export const fr = {
     fait: "Rien ne part chez vos clients sans votre validation.",
     appui: "Pensé pour la camionnette, utilisable au bureau.",
     boutonPrincipal: "Demander une démo",
-    boutonSecondaire: "Voir le parcours en 6 étapes",
+    boutonSecondaire: "Créer un compte",
+    appuiCompte: "Créer un compte : nous activons votre accès, vous recevez un lien par e-mail.",
   },
 
   vedettes: {
@@ -126,7 +141,7 @@ export const fr = {
         teinte: "soleil",
         titre: "Le devis part.",
         vous: "« Vérifier », puis « Envoyer ».",
-        produit: "Les lignes du relevé sont déjà là, la TVA à 5,5 % est vérifiée. À J+7 sans réponse, « Relancer » apparaît.",
+        produit: "Les lignes du relevé sont déjà là, la TVA à 5,5 % est vérifiée. Sans réponse au bout de 7 jours, la relance est préparée.",
         ia: { prepare: "L'assistant prépare le brouillon", valide: "Vous vérifiez prix et TVA" },
       },
       {
@@ -168,8 +183,8 @@ export const fr = {
       "Crée une demande : M. Leroy, porte d'entrée alu, il attend mon appel.",
       "Prépare un devis pour Mme Martin : 6 fenêtres PVC 1 250 par 1 350.",
     ],
-    navigateur: capturesAttendues.assistantOutilsPc,
-    telephone: capturesAttendues.assistantChatMobile,
+    navigateur: captures.assistantOutilsPc,
+    telephone: captures.assistantChatMobile,
     conversation: {
       legende: "Exemple de conversation, données fictives.",
       enTete: "Votre assistant IA",
@@ -262,9 +277,9 @@ export const fr = {
     lead: "Aucune demande oubliée : qui rappeler, qui relancer, où poser demain, tout est dans « À faire » à l'ouverture.",
     faits: [
       { icone: "inbox", titre: "Toutes vos demandes au même endroit.", texte: "Votre site, l'agence, les plateformes : « Coller une demande » crée l'affaire en 3 tapotements." },
-      { icone: "list-checks", titre: "« À faire » dès l'ouverture.", texte: "Demandes à rappeler, visites du jour, devis à relancer à J+7, poses de demain." },
+      { icone: "list-checks", titre: "« À faire » dès l'ouverture.", texte: "Demandes à rappeler, visites du jour, devis à relancer, poses de demain. Et à 7 h, le point du matin par e-mail." },
       { icone: "phone", titre: "Un tapotement après l'appel.", texte: "« Joint », « Pas de réponse », « A rappelé » : l'étape avance et la prochaine action est prévue." },
-      { icone: "folder-open", titre: "Tout le dossier sur la fiche.", texte: "Client, adresse, photos, documents, historique, et le détail du métrage, écrit ou dicté." },
+      { icone: "folder-open", titre: "Tout le dossier sur la fiche.", texte: "Client, photos, documents, historique. Sur l'ordinateur, glissez l'affaire d'une étape à l'autre." },
     ] as Fait[],
     scene: "Un client vous appelle à 18 h pendant que vous êtes sur un toit. Le soir, « À faire » affiche « Rappeler, maintenant » avec son numéro. Un tapotement pour appeler, un pour noter « Joint ». Le lendemain, la visite est dans la liste du jour.",
     navigateur: captures.pipelineTableauPc,
@@ -276,9 +291,10 @@ export const fr = {
     lead: "Le relevé fait sur le chantier devient le devis, sans rien recopier au bureau le soir.",
     faits: [
       { icone: "mic", titre: "Dictée sur chaque champ.", texte: "« Séjour, fenêtre PVC 2 vantaux, 1 250 par 1 350. » Quatre ouvertures en deux minutes." },
-      { icone: "zap", titre: "Déjà rempli depuis l'affaire.", texte: "Client, adresse, objet, validité. « Mes articles » : votre fenêtre arrive avec son prix et sa TVA." },
+      { icone: "zap", titre: "Vos articles et vos fournisseurs.", texte: "« Mes articles » ou le catalogue de votre fournisseur : le produit arrive avec son prix de vente." },
       { icone: "percent", titre: "La TVA juste, ligne par ligne.", texte: "5,5 %, 10 % ou 20 %, totaux au centime, mentions obligatoires et formulaire de rétractation joints." },
-      { icone: "send", titre: "Vérifier, puis envoyer.", texte: "PDF à votre logo et à votre couleur. Le client dit oui : « Marquer accepté », l'affaire passe en Chantiers." },
+      { icone: "send", titre: "Vérifier, puis envoyer.", texte: "PDF à votre logo et à votre couleur. Le client lit et accepte le devis sur sa page en ligne." },
+      { icone: "clock", titre: "La relance est prête à 7 jours.", texte: "Sans réponse, Beabop prépare une relance personnalisée : vous la relisez, vous l'envoyez en deux gestes. Le client peut demander à ne plus être relancé." },
     ] as Fait[],
     aVenir: { icone: "sparkles", titre: "Ou demandez-le à l'assistant.", texte: "« Prépare un devis pour Mme Martin : 6 fenêtres PVC. » Le brouillon arrive avec vos articles et leurs prix ; vous vérifiez, vous choisissez la TVA, vous envoyez." } as Fait,
     scene: "Dans la camionnette, vous chiffrez avec « Mes articles », vous ajoutez une remise de 5 % (6 110,00 € HT, soit − 305,50 €). Vous touchez « Vérifier », puis « Envoyer à Mme Martin ». Le devis D-2026-014 est parti avant le chantier suivant.",
@@ -319,6 +335,58 @@ export const fr = {
     telephone: captures.avisQrMobile,
   },
 
+  catalogues: {
+    titre: "Le tarif de vos fournisseurs, directement dans le devis.",
+    lead: "Vous cherchez le produit, vous entrez les cotes et les options : le prix de vente est calculé avec votre coefficient et arrive dans le devis.",
+    faits: [
+      { icone: "search", titre: "La page « Fournisseurs ».", texte: "Recherche d'un produit dans le catalogue de vos fournisseurs, configuration des cotes et des options." },
+      { icone: "percent", titre: "Prix d'achat, prix de vente.", texte: "Le prix de vente est calculé avec votre coefficient, puis ajouté au devis en un geste." },
+      { icone: "lock", titre: "Votre marge reste chez vous.", texte: "Le client ne voit jamais le prix d'achat, la remise ni le nom du fournisseur." },
+      { icone: "sparkles", titre: "Comparer avec l'assistant.", texte: "« Compare ce volet chez mes deux fournisseurs » : il vous donne les prix, vous choisissez." },
+    ] as Fait[],
+    lien: "Les prix fournisseurs dans le devis",
+  },
+
+  emails: {
+    titre: "Vos e-mails clients, classés. L'action proposée, vous validez.",
+    lead: "Chaque entreprise a son adresse de transfert. L'IA classe chaque e-mail et propose quoi faire. Rien n'est créé ni envoyé sans vous.",
+    faits: [
+      { icone: "inbox", titre: "Une adresse de transfert.", texte: "Transférez vos e-mails, ou réglez un transfert automatique dans votre messagerie." },
+      { icone: "list-checks", titre: "Chaque e-mail classé.", texte: "Nouvelle demande, client connu, devis fournisseur, réclamation." },
+      { icone: "zap", titre: "Une action proposée.", texte: "Créer l'affaire, ajouter une note, ouvrir un SAV, préparer une réponse." },
+      { icone: "user-check", titre: "Vous validez.", texte: "La réponse préparée reste un brouillon jusqu'à votre envoi." },
+    ] as Fait[],
+    scene: "Une demande Habitatpresto arrive par e-mail. Beabop la classe « nouvelle demande » et propose de créer l'affaire avec les coordonnées. Vous validez en un clic, le rappel est dans « À faire ».",
+    lien: "Les e-mails clients classés",
+    pointMatin: {
+      titre: "Le point du matin, à 7 h.",
+      texte: "Un e-mail « Votre journée » : les rappels du jour, les poses de la semaine, les devis à relancer et les SAV ouverts.",
+    },
+  },
+
+  fabricant: {
+    titre: "Vous êtes fabricant ou distributeur ?",
+    lead: `Publiez votre tarif dans ${nom} : vos artisans clients configurent vos produits et les ajoutent à leurs devis, au bon prix, avec leur remise.`,
+    faits: [
+      { icone: "calendar-clock", titre: "Votre tarif toujours à jour chez les pros.", texte: "Importé en PDF ou Excel, lu par l'IA, vérifié par vous, publié une fois." },
+      { icone: "phone", titre: "Moins d'appels pour des prix.", texte: "Vos artisans configurent les cotes et les options eux-mêmes : le prix est calculé." },
+      { icone: "chart-column", titre: "Des statistiques d'usage.", texte: "Recherches, produits configurés, lignes ajoutées aux devis. Des nombres, jamais les clients des artisans." },
+    ] as Fait[],
+    bouton: "Devenir fournisseur partenaire",
+    lien: "Découvrir l'espace fournisseur",
+  },
+
+  liens: {
+    crm: "Le CRM des artisans en détail",
+    devis: "Le logiciel de devis en détail",
+    relance: "La relance des devis",
+    showroom: "Le Showroom IA en détail",
+    avis: "Obtenir des avis Google",
+    chantier: "Le suivi de chantier en détail",
+    sav: "La gestion du SAV en détail",
+    assistant: "L'assistant IA en détail",
+  },
+
   modules: {
     titre: `${nombreModules} modules, une seule fiche par affaire.`,
     lead: "Vous activez seulement ceux dont vous avez besoin. Tout ce qui est fait dans l'un sert aux autres.",
@@ -342,8 +410,8 @@ export const fr = {
     aussi: "Aussi : fiche de pose (matériel, consommables, plans, points d'attention), constat avant travaux, photos Avant, Pendant et Après commentées.",
     terrain: "Lisible en plein soleil, boutons utilisables avec des gants, l'écran complet au bureau. Appli installable sur l'écran d'accueil du téléphone.",
     scene: "Mardi soir, vous planifiez la pose Faure pour Karim et vous prévenez Mme Faure. Jeudi matin, Karim ouvre « Mes poses » et touche « Itinéraire ». À la fin, Mme Faure lit le PV et signe au doigt sur le téléphone de Karim : le chantier passe à « Réceptionné ».",
-    navigateur: capturesAttendues.chantierPlanningPc,
-    telephone: capturesAttendues.chantierPvMobile,
+    navigateur: captures.chantierPlanningPc,
+    telephone: captures.chantierPvMobile,
     remplacantNavigateur: captures.ficheAffaireJournalPc,
     remplacantTelephone: captures.ficheAffaireMobile,
     photoAlt: "Sur un chantier, le téléphone en main.",
@@ -360,8 +428,8 @@ export const fr = {
     ] as Fait[],
     aVenir: { icone: "calendar-clock", titre: "Contrats d'entretien de pompe à chaleur", texte: "Date anniversaire, rappel et visite.", etat: "bientot" } as Fait,
     scene: "Samedi, M. Petit scanne le QR collé sur sa facture : sa porte d'entrée frotte, il joint deux photos. Lundi matin, l'appli vous propose son chantier : « C'est lui ? ». Vous rattachez, vous classez « Réglage » et vous l'appelez.",
-    navigateur: capturesAttendues.savFichePc,
-    telephone: capturesAttendues.savFormulaireMobile,
+    navigateur: captures.savFichePc,
+    telephone: captures.savFormulaireMobile,
     panneau: {
       icone: "wrench",
       teinte: "sapin",
@@ -403,15 +471,6 @@ export const fr = {
       { teinte: "ardoise", module: [{ texte: "SMS" }], contenu: [{ texte: "Demandes d'avis et relances par SMS" }], comment: "Au volume", prix: null },
     ] as LigneTarif[],
     agence: { module: "Avec l'agence", contenu: "Site, publicité, demandes qualifiées qui arrivent dans l'appli", lien: "Recevoir plus de demandes" },
-    formulaire: {
-      titre: "Être prévenu des prix",
-      email: "Votre e-mail",
-      bouton: "Être prévenu des prix",
-      appui: "Un e-mail, pas de démarchage.",
-      mentionRgpd: mentionRgpdPrix,
-      succesTitre: "C'est noté.",
-      succesTexte: "Vous recevrez les prix dès leur publication.",
-    },
     boutonDemo: "Demander une démo",
   },
 
@@ -443,72 +502,30 @@ export const fr = {
       "Vous voyez l'appli sur un exemple de votre métier.",
       "Sans engagement de votre part.",
     ],
-    formulaire: {
-      titre: "Demander une démo",
-      nom: "Votre nom",
-      entreprise: "Votre entreprise",
-      telephone: "Téléphone",
-      email: "E-mail",
-      metier: "Votre métier",
-      facultatif: "facultatif",
-      metierVide: "Choisir un métier",
-      metiers: [
-        "Menuiserie",
-        "Fermetures, volets et portails",
-        "Pompe à chaleur",
-        "Isolation et rénovation énergétique",
-        "Autre métier du bâtiment",
-      ],
-      piege: "Ne pas remplir ce champ",
-      bouton: "Demander une démo",
-      mentionRgpd: mentionRgpdDemo,
-      lienConfidentialite: "Confidentialité",
-      succesTitre: "Merci, c'est noté.",
-      succesTexte: "Nous vous rappelons pour fixer la démo.",
-      objetMail: `Demande de démo ${nom}`,
+    compte: {
+      titre: "Vous préférez commencer seul ?",
+      deja: "Déjà un compte ?",
     },
-  },
-
-  // Textes communs aux deux formulaires.
-  formulaires: {
-    erreurNom: "Indiquez votre nom.",
-    erreurTelephone: "Indiquez un numéro à 10 chiffres, par exemple 06 12 34 56 78.",
-    erreurEmail: "Cette adresse e-mail semble incomplète.",
-    erreurEmailRequis: "Indiquez votre e-mail.",
-    mailto: "Votre messagerie va s'ouvrir. Envoyez le message pour confirmer votre demande.",
-    nonBranche: "L'envoi n'est pas encore branché.",
-    echecTitre: "L'envoi n'a pas marché.",
-    echecTexte: "Réessayez dans un instant.",
-    horsLigneTitre: "Pas de réseau.",
-    horsLigneTexte: "Vos informations sont gardées : réessayez quand le réseau revient.",
-    reessayer: "Réessayer",
-    envoiEnCours: "Envoi en cours",
   },
 
   footer: {
     nom,
     phrase: "Le logiciel des artisans du bâtiment, de la demande à l'avis Google.",
-    produit: {
-      titre: "Produit",
+    fonctionnalites: "Fonctionnalités",
+    fournisseurs: {
+      titre: "Fournisseurs",
       liens: [
-        { label: "Suivi des affaires", href: "/#affaires" },
-        { label: "Devis à la voix", href: "/#devis" },
-        { label: "Showroom IA", href: "/#showroom" },
-        { label: "Chantiers et planning", href: "/#chantiers" },
-        { label: "Avis Google", href: "/#avis" },
-        { label: "SAV", href: "/#sav" },
-        { label: "Assistant IA", href: "/#assistant" },
-        { label: `Les ${nombreModules} modules`, href: "/#modules" },
-        { label: "Tarifs", href: "/#tarifs" },
-        { label: "FAQ", href: "/#faq" },
+        { label: "Espace fournisseur", href: "/espace-fournisseur" },
+        { label: "Devenir fournisseur partenaire", href: "/espace-fournisseur#devenir-fournisseur" },
       ],
     },
-    entreprise: { titre: "Entreprise", demo: "Demander une démo", seConnecter: "Se connecter", agence: "Recevoir plus de demandes" },
+    entreprise: { titre: "Entreprise", demo: "Demander une démo", seConnecter: "Se connecter", creerCompte: "Créer un compte", tarifs: "Tarifs", faq: "Questions fréquentes", agence: "Recevoir plus de demandes" },
     legal: {
       titre: "Légal",
       liens: [
         { label: "Mentions légales", href: "/mentions-legales" },
-        { label: "Confidentialité", href: "/confidentialite" },
+        { label: "Conditions d'utilisation", href: appLiens.conditions },
+        { label: "Confidentialité", href: appLiens.confidentialite },
       ],
     },
     copyright: (annee: number) => `© ${annee} ${nom}`,
@@ -529,6 +546,7 @@ export const fr = {
     titre: "Page introuvable",
     texte: "Cette page n'existe pas ou a changé d'adresse.",
     lien: "Retour à l'accueil",
+    services: "Ou allez directement à une fonctionnalité :",
   },
 };
 

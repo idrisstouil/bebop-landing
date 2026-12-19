@@ -28,6 +28,13 @@ export function PageLegaleVue({ page }: { page: PageLegale }) {
                   ))}
                 </ul>
               ) : null}
+              {b.lien ? (
+                <p className="mt-3">
+                  <a href={b.lien.href} className="inline-flex min-h-11 items-center font-semibold text-brand-text underline decoration-1 underline-offset-[3px] hover:decoration-2">
+                    {typo(b.lien.label)}
+                  </a>
+                </p>
+              ) : null}
             </section>
           ))}
         </article>

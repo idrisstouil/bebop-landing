@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Bientot } from "./Bientot";
-import { PriceNotifyForm } from "./PriceNotifyForm";
+import { formulaires } from "@content/formulaires";
+import { Formulaire } from "@/components/formulaires/Formulaire";
 import { Section } from "./Section";
 
 const p = t.tarifs;
@@ -137,7 +138,7 @@ export function Pricing() {
         </ul>
 
         <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-          <PriceNotifyForm />
+          <Formulaire def={formulaires.prix} className="w-full max-w-[28rem] shadow-card" />
           <Button asChild size="lg" variant="outline" className="md:shrink-0">
             <a href="#demo">{p.boutonDemo}</a>
           </Button>

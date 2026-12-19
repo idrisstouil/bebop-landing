@@ -2,6 +2,94 @@
 
 Construite le 2026-12-08 d'après `PROMPT.md`, refaite le 2026-12-13 d'après `brief/PROMPT.md` (refonte D111 « Le tableau aimanté », assistant livré, Chantiers et SAV). Next.js 16.5 (App Router, export statique), Tailwind 4, composants shadcn/ui, Motion, Lucide, Plus Jakarta Sans en local.
 
+## Mise à jour v3 « site vitrine » (2026-12-19, `brief/maj-v3/`)
+
+### Pages créées
+
+| Adresse | Titre | Description |
+|---|---|---|
+| `/crm-artisan` | CRM artisan du bâtiment : suivi des affaires | Beabop | Demandes, rappels, « À faire » du jour et tableau des affaires : le CRM pensé pour les artisans du bâtiment, sur téléphone et sur PC. |
+| `/logiciel-devis-artisan` | Logiciel de devis artisan : dicté, vérifié, envoyé | Beabop | Devis dictés sur le chantier, TVA juste ligne par ligne, prix fournisseurs, PDF à vos couleurs et page client pour accepter. Rien ne part sans vous. |
+| `/relance-devis` | Relance de devis client : prête en 2 gestes | Beabop | Au bout de 7 jours sans réponse, la relance du devis est préparée. Vous la relisez et l'envoyez en deux gestes. Le client peut ne plus être relancé. |
+| `/catalogue-fournisseur-prix` | Tarif fournisseur dans vos devis de menuiserie | Beabop | Cherchez le produit chez votre fournisseur, entrez les cotes : prix d'achat et de vente calculés, ajoutés au devis. Le client ne voit que le prix de vente. |
+| `/espace-fournisseur` | Espace fournisseur : votre tarif chez les artisans | Beabop | Fabricants et distributeurs : importez votre tarif PDF ou Excel, vérifiez, publiez, invitez vos artisans avec leur remise. Toujours à jour. |
+| `/emails-clients-artisan` | E-mails clients classés par l'IA, validés par vous | Beabop | Transférez vos e-mails à votre adresse : l'IA classe demandes, clients connus, devis fournisseurs, réclamations, et propose l'action. Vous validez. |
+| `/suivi-chantier` | Logiciel suivi de chantier et PV de réception | Beabop | Planning des poseurs, fiche de pose, PV de réception signé sur le téléphone, réserves avec photos, photos avant et après : tout le chantier suivi. |
+| `/sav-artisan` | Gestion du SAV artisan : QR code et réclamations | Beabop | Un QR code sur vos documents, le client décrit son souci avec des photos, le SAV arrive sur le bon chantier. Classé, suivi, et vous voyez ce qui revient. |
+| `/avis-google-artisan` | Obtenir des avis Google après chaque chantier | Beabop | La demande d'avis Google part le lendemain de la réception du chantier, avec deux rappels et un QR code. Le même lien pour tous, dans les règles de Google. |
+| `/showroom-ia` | Simulateur de menuiserie sur la photo du client | Beabop | Votre client photographie sa façade, choisit le produit et la teinte, voit le résultat avant de signer. Son choix arrive dans l'affaire. Visuel indicatif. |
+| `/assistant-ia-artisan` | Assistant IA pour artisan du bâtiment | Beabop | Parlez à votre CRM : l'assistant répond avec vos chiffres et prépare le travail. Relié à Claude ou ChatGPT par MCP. L'IA propose, vous confirmez. |
+| `/merci` | Merci : Beabop | Retour des formulaires, `noindex` |
+| `/mentions-legales` | Mentions légales : Beabop | Champs `[À COMPLÉTER PAR IDRISS : …]` |
+
+Chaque page de services : un `h1` avec la requête visée, le problème, 4 ou 5 étapes avec capture (ou le panneau du module tant qu'elle manque), 2 ou 3 cas d'usage, un exemple chiffré fictif marqué « Exemple : » (sauf SAV et Showroom), une FAQ de 4 à 5 questions en `<details>` (lisible sans JS), un appel « Créer un compte / Demander une démo » (formulaire fournisseur sur `/espace-fournisseur`), 3 liens vers d'autres pages et le fil d'Ariane vers l'accueil. Contenu : `content/services.ts`. La page `/confidentialite` du site est supprimée : le lien va à la politique de l'appli.
+
+### Ce qui a changé sur l'accueil
+
+- En-tête (PC et mobile) : « Se connecter » → `app.beabop.fr/connexion`, « Créer un compte » → `app.beabop.fr/creer-un-compte`, « Demander une démo » → `#demo`. Lien « Fournisseurs » ; « FAQ » sort de la barre (trop de liens à 1 440 px), elle reste dans le pied de page. Une seule constante `APP_URL`.
+- Héros : second bouton « Créer un compte », avec « nous activons votre accès, vous recevez un lien par e-mail ».
+- Pipeline : point du matin et glisser-déposer sur PC. Devis : prix fournisseurs, page client pour accepter, **relance préparée à 7 jours** (relue et envoyée en deux gestes, le client peut ne plus être relancé).
+- Nouvelles sections : **Catalogues fournisseurs** (prix d'achat jamais visible du client), **E-mails reçus** + **Point du matin**, **« Vous êtes fabricant ou distributeur ? »** (fond nuit, bouton vers le formulaire fournisseur).
+- Chaque section renvoie à sa page de services ; le pied de page a les colonnes Fonctionnalités, Fournisseurs, Entreprise et Légal, et le formulaire de contact.
+- Modules : « E-mails reçus » et « Catalogues fournisseurs » ajoutés (17 modules), relance préparée passée en disponible.
+
+### robots.txt, sitemap.xml, llms.txt
+
+```
+User-Agent: *
+Allow: /
+Disallow: /leads
+Disallow: /merci
+
+Sitemap: https://beabop.fr/sitemap.xml
+```
+
+- `sitemap.xml` : accueil, les 11 pages de services (espace fournisseur compris) et les mentions légales ; ni `/leads` ni `/merci`.
+- `llms.txt` (format llmstxt.org) : titre, phrase en citation, sections Accueil, Fonctionnalités, Fournisseurs et Optional, une ligne de description par lien. `llms-full.txt` : le texte complet des 11 pages.
+- Aucun robot d'IA bloqué (GPTBot, ClaudeBot, PerplexityBot, Google-Extended).
+
+### JSON-LD
+
+| Page | Blocs |
+|---|---|
+| Accueil | `Organization` (nom, url, logo `apple-icon.png`, e-mail), `WebSite`, `SoftwareApplication` (`BusinessApplication`, `operatingSystem: Web`), `FAQPage` |
+| Pages de services | `Service` (fournisseur Beabop, public artisans ou fabricants, France), `FAQPage`, `BreadcrumbList` |
+
+Aucun `aggregateRating`, aucune `offers`.
+
+### Formulaires (FormSubmit)
+
+Cinq formulaires HTML qui postent vers `FORM_ENDPOINT = https://formsubmit.co/contact.beabop@gmail.com` (marchent sans JS) : Contact (pied de page), Demander une démo (`#demo`), Devenir fournisseur partenaire (`/espace-fournisseur#devenir-fournisseur`), et ceux déjà là (prévenu des prix, `/leads`). Chacun : `_subject` propre, `_next` → `https://beabop.fr/merci`, `_template=table`, `_captcha` laissé actif, champ piège `_honey`, case d'accord obligatoire, mention RGPD avec lien vers la politique de l'appli, lien `mailto:` de secours. Les cases cochées arrivent en champs séparés (« À améliorer : Devis » = Oui).
+
+**Activation** : après la mise en ligne, envoyer un formulaire une fois ; cliquer le lien reçu sur contact.beabop@gmail.com ; remplacer l'e-mail par l'alias donné par FormSubmit dans `content/config.ts` (commentaire en place), rebuild.
+
+### Captures manquantes (panneau du module affiché en attendant)
+
+`fournisseurs-recherche-pc.png`, `fournisseurs-devis-ligne-pc.png`, `fournisseur-import-points-pc.png`, `emails-recus-liste-mobile.png`, `emails-recus-proposition-pc.png`, `relance-a-faire-mobile.png`, `point-du-matin-email-mobile.png`. Les 7 captures du 12/12 (planning, PV, SAV, assistant) sont maintenant en place.
+
+### Contrôles
+
+- Build et lint sans erreur ; `scripts/verifier.cjs` : 240 contrôles verts (axe sur 16 pages à 390 et 1 440 px, cibles 44 px, débordements, clavier, sans JS, formulaires FormSubmit avec envoi intercepté, SEO de chaque page, 35 liens internes et leurs ancres, robots, sitemap, llms, 404, animations).
+- Liens vers `app.beabop.fr` : vérifiés dans le HTML (connexion, creer-un-compte, conditions, confidentialite) ; leur réponse n'a pas pu être testée, l'hôte n'est pas joignable depuis cette session.
+
+| Lighthouse mobile | Performance | Accessibilité | Bonnes pratiques | SEO |
+|---|---|---|---|---|
+| `/` | 94 (LCP 2,7 s, CLS 0) | 100 | 100 | 100 |
+| `/crm-artisan` | 97 (LCP 2,6 s) | 100 | 100 | 100 |
+| `/espace-fournisseur` | 99 | 100 | 100 | 100 |
+
+- Liens de l'accueil vers les pages de services sans préchargement (`prefetch={false}`) : 11 pages préchargées pesaient environ 500 Ko sur mobile.
+
+### Propositions SEO non faites (à valider)
+
+1. Pages par métier : `/logiciel-menuiserie`, `/logiciel-pompe-a-chaleur`, `/logiciel-renovation-energetique`, `/logiciel-fermetures-volets`, avec cas d'usage, étapes propres au métier (Aides et Mise en service pour la PAC, TVA 5,5 %) et liens vers les services.
+2. Pages « vs » ou « alternative » seulement si un comparatif honnête est possible (sans dénigrement).
+3. Guides pratiques : « Comment relancer un devis sans être lourd », « PV de réception : ce qu'il doit contenir », « TVA 5,5 / 10 / 20 % dans le bâtiment », « Demander un avis Google dans les règles ». Bon pour les requêtes informationnelles et les moteurs d'IA.
+4. Fiche Google Business Profile de Beabop et données `sameAs` (LinkedIn, etc.) dans l'`Organization`.
+5. Une capture réelle par page de services en `og:image` propre à la page.
+6. Google Search Console et Bing Webmaster Tools à l'ouverture du domaine, soumission du sitemap.
+7. Quand les prix seront publiés : `offers` dans `SoftwareApplication` ; quand il y aura de vrais avis : `review`, jamais avant.
+
 ## Mise à jour « Beabop » (2026-12-13, `brief/maj-2026-12/`)
 
 **Marque.** Le produit s'appelle Beabop partout (`config.nom`), `siteUrl` = `https://beabop.fr`, `urlAppli` = `https://app.beabop.fr`.
@@ -114,17 +202,17 @@ Captures finales : `docs/captures-finales/` (pages entières à 390, 768 et 1 44
 |---|---|---|
 | 1 | Structure des tarifs, engagement, essai, frais, utilisateur en plus | Tableau du § 5, tous les prix « Prix à venir » |
 | 2 | Accord écrit du témoignage des Fenêtres du Midi | `temoignages: []`, S12 non rendue |
-| 3 | Adresse de l'appli | Réglé : `urlAppli: "https://app.beabop.fr"`, « Se connecter » affiché |
+| 3 | Adresse de l'appli | Réglé : `APP_URL = "https://app.beabop.fr"` |
 | 4 | Mesure d'audience | Aucune, aucun cookie, aucun bandeau |
-| 5 | Domaine et e-mail de contact | Domaine réglé (`siteUrl: "https://beabop.fr"`, la landing est indexable) ; `emailContact: null` |
-| 6 | Webhook du formulaire | Rien : « L'envoi n'est pas encore branché. » (avertissement à la construction) |
+| 5 | Domaine et e-mail de contact | Réglé : `https://beabop.fr`, contact.beabop@gmail.com |
+| 6 | Envoi des formulaires | FormSubmit, **à activer** (clic dans l'e-mail, puis alias) ; délai de réponse affiché « sous un jour ouvré », à confirmer |
 | 7 | Durée et forme de la démo | 20 minutes, « sur votre téléphone » |
-| 8 | Mentions légales | Champs `[À compléter : …]`, alerte « Texte provisoire » |
+| 8 | Mentions légales | Champs `[À COMPLÉTER PAR IDRISS : …]` : raison sociale, SIRET, adresse, directeur de publication, hébergeur |
 | 9 | Relecture juridique | Textes du § 5, `afficherBientot: true`, aucune date d'échéance |
 | 10 | Nom définitif | Réglé : `config.nom = "Beabop"` |
 | 11 | Page de l'agence | `urlAgence: null`, ligne et lien masqués ; `/leads` existe mais n'est liée nulle part |
 | 14 | Durée de création d'un site (`/leads`) | `dureeSiteJours: null` : « Prêt en quelques jours », FAQ « Nous en parlons à l'appel » |
 | 12 | Photos réelles sous licence | Captures seules, pas de comparateur |
-| 13 | Liaison ChatGPT essayée et consignée ? | `chatgptEssaye: false` : la page ne nomme que Claude |
+| 13 | Liaison ChatGPT | `chatgptEssaye: true` (le brief v3 cite Claude et ChatGPT) : la page dit « Claude ou ChatGPT » |
 
-Et, nouveau : les **6 captures attendues** (§ 9.2) à déposer dans `public/assets/captures/` sous leurs noms exacts, puis `npm run build`.
+Et les **7 captures attendues** de la v3, à déposer dans `public/assets/captures/` sous leurs noms exacts, puis `npm run build`.

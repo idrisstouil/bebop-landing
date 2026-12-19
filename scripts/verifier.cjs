@@ -6,6 +6,7 @@ const { chromium } = require("playwright");
 const { AxeBuilder } = require("@axe-core/playwright");
 const URL = process.env.URL ?? "http://localhost:3000";
 let echecs = 0;
+const SERVICES = ["/crm-artisan", "/logiciel-devis-artisan", "/relance-devis", "/catalogue-fournisseur-prix", "/espace-fournisseur", "/emails-clients-artisan", "/suivi-chantier", "/sav-artisan", "/avis-google-artisan", "/showroom-ia", "/assistant-ia-artisan"];
 const ok = (cond, msg) => { console.log(`${cond ? "OK  " : "ÉCHEC"} ${msg}`); if (!cond) echecs++; };
 
 (async () => {
@@ -13,7 +14,7 @@ const ok = (cond, msg) => { console.log(`${cond ? "OK  " : "ÉCHEC"} ${msg}`); i
 
   // 1. axe-core WCAG 2.2 AA à 390 et 1 440 px, sur la page et les pages légales
   for (const w of [390, 1440]) {
-    for (const chemin of ["/", "/leads", "/mentions-legales", "/confidentialite"]) {
+    for (const chemin of ["/", "/leads", "/mentions-legales", "/merci", "/page-inexistante", ...SERVICES]) {
       const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
       const page = await ctx.newPage();
       await page.goto(URL + chemin, { waitUntil: "networkidle" });
@@ -25,12 +26,14 @@ const ok = (cond, msg) => { console.log(`${cond ? "OK  " : "ÉCHEC"} ${msg}`); i
   }
 
   // 2. Cibles de 44 × 44 px (hors liens dans une phrase) et aucun débordement horizontal
-  for (const [w, chemin] of [320, 390, 768, 1024, 1280, 1440].flatMap((w) => [[w, "/"], [w, "/leads"]])) {
+  for (const [w, chemin] of [320, 390, 768, 1024, 1280, 1440].flatMap((w) => [[w, "/"], [w, "/leads"], [w, "/crm-artisan"], [w, "/espace-fournisseur"]])) {
     const page = await browser.newPage({ viewport: { width: w, height: 900 } });
     await page.goto(URL + chemin, { waitUntil: "networkidle" });
     const petits = await page.$$eval("a[href], button, input, select, summary", (els) =>
       els.filter((e) => {
-        const r = e.getBoundingClientRect();
+        // Case ou bouton radio : la cible est son libellé englobant.
+        const cible = (e.type === "checkbox" || e.type === "radio") && e.closest("label") ? e.closest("label") : e;
+        const r = cible.getBoundingClientRect();
         if (r.width === 0 || r.height === 0) return false; // masqué
         if (e.closest("[aria-hidden=true]") || e.tabIndex < 0 || e.classList.contains("sr-only")) return false;
         if (e.tagName === "A" && e.parentElement && e.parentElement.tagName === "P" && e.parentElement.textContent.trim() !== e.textContent.trim()) return false; // lien dans une phrase
@@ -140,31 +143,122 @@ const ok = (cond, msg) => { console.log(`${cond ? "OK  " : "ÉCHEC"} ${msg}`); i
     await ctx.close();
   }
 
-  // 8. Formulaire de démo : erreurs, focus, champ piège, « pas encore branché », succès, échec, hors ligne
+  // 8. Formulaires FormSubmit : HTML pur, champs cachés, champ piège, accord obligatoire, mention RGPD, secours mailto
   {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-    const logs = [];
-    page.on("console", (m) => logs.push(m.text()));
-    await page.goto(URL + "/#demo", { waitUntil: "networkidle" });
-    const form = page.locator("#demo form");
-    await form.getByRole("button", { name: "Demander une démo" }).click();
-    ok(await page.isVisible("text=Indiquez votre nom."), "erreur nom");
-    ok(await page.isVisible("text=Indiquez un numéro à 10 chiffres"), "erreur téléphone");
-    ok(await page.evaluate(() => document.activeElement.id === "demo-nom"), "focus sur le premier champ en erreur");
-    ok((await page.getAttribute("#demo-nom", "aria-invalid")) === "true" && (await page.getAttribute("#demo-nom", "aria-describedby")) === "demo-nom-erreur", "aria-invalid et aria-describedby");
-    await page.fill("#demo-nom", "Jean Test");
-    await page.fill("#demo-telephone", "06.12.34.56.78");
-    await page.fill("#demo-email", "jean@");
-    await form.getByRole("button", { name: "Demander une démo" }).click();
-    ok(await page.isVisible("text=Cette adresse e-mail semble incomplète."), "erreur e-mail");
-    await page.fill("#demo-email", "");
-    await page.fill("#demo-telephone", "+33 6 12 34 56 78");
-    await form.getByRole("button", { name: "Demander une démo" }).click();
-    await page.waitForTimeout(200);
-    ok(await page.isVisible("text=L'envoi n'est pas encore branché."), "sans webhook ni e-mail : « pas encore branché »");
-    ok(logs.some((l) => l.includes("non branché")), "avertissement dans la console");
-    ok(await page.isVisible("text=Mention") || (await page.isVisible("text=utilise ces informations seulement")), "mention RGPD sous le formulaire");
-    ok((await page.$$("#demo input[type=checkbox]")).length === 0, "aucune case précochée");
+    const attendus = [["/", "#demo form", "Beabop – Demande de démo"], ["/", "#contact form", "Beabop – Contact"], ["/", "#tarifs form", "Beabop – Être prévenu des prix"], ["/espace-fournisseur", "#devenir-fournisseur form", "Beabop – Devenir fournisseur partenaire"], ["/leads", "#rappel form", "Beabop – Leads : être rappelé"]];
+    const sujets = new Set();
+    for (const [chemin, sel, sujet] of attendus) {
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      await page.goto(URL + chemin, { waitUntil: "networkidle" });
+      const f = await page.$eval(sel, (form) => ({
+        action: form.action, methode: form.method,
+        caches: Object.fromEntries([...form.querySelectorAll("input[type=hidden]")].map((i) => [i.name, i.value])),
+        piege: (() => { const h = form.querySelector('input[name="_honey"]'); return !!h && h.getBoundingClientRect().left < 0 && h.tabIndex === -1 && !!h.closest("[aria-hidden=true]"); })(),
+        captcha: !!form.querySelector('[name="_captcha"]'),
+        accord: !!form.querySelector('input[type=checkbox][name="Accord"][required]'),
+        coches: form.querySelectorAll("input:checked").length,
+        rgpd: form.textContent.includes("transitent par FormSubmit") && !!form.querySelector('a[href="https://app.beabop.fr/confidentialite"]'),
+        secours: !!form.querySelector('a[href^="mailto:"]'),
+        valide: form.checkValidity(),
+      }));
+      ok(/^https:\/\/formsubmit\.co\//.test(f.action) && f.methode === "post", `${sel} : POST vers FormSubmit`);
+      ok(f.caches._subject === sujet && f.caches._next === "https://beabop.fr/merci" && f.caches._template === "table", `${sel} : _subject « ${f.caches._subject} », _next, _template`);
+      sujets.add(f.caches._subject);
+      ok(f.piege && !f.captcha, `${sel} : champ piège _honey caché, _captcha laissé actif`);
+      ok(f.accord && f.coches === 0 && !f.valide, `${sel} : accord obligatoire, rien de précoché, envoi vide bloqué`);
+      ok(f.rgpd && f.secours, `${sel} : mention RGPD avec lien et e-mail de secours`);
+      await page.close();
+    }
+    ok(sujets.size === attendus.length, "un sujet différent par formulaire");
+    // Envoi réel intercepté : les champs arrivent à FormSubmit, rien ne part sans JS.
+    const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage();
+    let corps = null;
+    await page.route("https://formsubmit.co/**", (r) => { corps = r.request().postData(); r.fulfill({ status: 200, body: "ok" }); });
+    await page.goto(URL + "/", { waitUntil: "load" });
+    const demo = page.locator("#demo form");
+    await demo.getByLabel("Prénom et nom").fill("Jean Test");
+    await demo.getByLabel("Entreprise", { exact: true }).fill("Menuiseries Durand");
+    await demo.getByLabel("E-mail", { exact: true }).fill("jean@exemple.fr");
+    await demo.getByLabel("Téléphone", { exact: true }).fill("06 00 00 00 00");
+    await demo.locator('input[name="À améliorer : Relances"]').check({ force: true });
+    for (const sel of await demo.locator("select[required]").all()) await sel.selectOption({ index: 1 });
+    await demo.locator('input[name="Accord"]').check({ force: true });
+    ok(await demo.evaluate((f) => f.checkValidity()), "formulaire de démo rempli : valide");
+    await demo.getByRole("button", { name: /démo/i }).click();
+    await page.waitForTimeout(800);
+    const p = new URLSearchParams(corps ?? "");
+    ok(!!corps && p.get("email") === "jean@exemple.fr" && p.get("_subject") === "Beabop – Demande de démo" && p.get("À améliorer : Relances") === "Oui" && p.get("_honey") === "", `envoi sans JS : champs reçus par FormSubmit (${[...p.keys()].length} champs)`);
+    await ctx.close();
+  }
+
+  // 10. SEO : titre, description, canonical, un seul h1, partage, JSON-LD ; robots, sitemap, llms.txt ; liens internes ; 404
+  {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    const titres = new Set();
+    const liens = new Set();
+    for (const chemin of ["/", ...SERVICES, "/mentions-legales"]) {
+      await page.goto(URL + chemin, { waitUntil: "load" });
+      const m = await page.evaluate(() => ({
+        titre: document.title,
+        desc: document.querySelector('meta[name="description"]')?.content ?? "",
+        canon: document.querySelector('link[rel="canonical"]')?.href ?? "",
+        robots: document.querySelector('meta[name="robots"]')?.content ?? "",
+        h1: document.querySelectorAll("h1").length,
+        og: document.querySelector('meta[property="og:image"]')?.content ?? "",
+        tw: document.querySelector('meta[name="twitter:card"]')?.content ?? "",
+        lang: document.documentElement.lang,
+        sansAlt: [...document.querySelectorAll("img")].filter((i) => !i.hasAttribute("alt")).length,
+        ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => { try { return JSON.parse(s.textContent)["@graph"].map((g) => g["@type"]).join(","); } catch { return "INVALIDE"; } }).join(","),
+        hrefs: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")),
+        sautTitres: (() => { let prec = 1, saut = false; for (const h of document.querySelectorAll("main h1, main h2, main h3, main h4")) { const n = +h.tagName[1]; if (n > prec + 1) saut = true; prec = n; } return saut; })(),
+      }));
+      const attendu = `https://beabop.fr${chemin}`;
+      ok(m.titre.length <= 60 && !titres.has(m.titre) && m.desc.length > 50 && m.desc.length <= 155, `${chemin} : titre (${m.titre.length}) unique, description (${m.desc.length})`);
+      titres.add(m.titre);
+      ok(m.canon === attendu && /index/.test(m.robots) && !/noindex/.test(m.robots), `${chemin} : canonical ${m.canon}`);
+      ok(m.h1 === 1 && !m.sautTitres && m.lang === "fr" && m.sansAlt === 0, `${chemin} : un h1, titres hiérarchisés, lang fr, alt partout`);
+      ok(/og-beabop\.png$/.test(m.og) && m.tw === "summary_large_image", `${chemin} : Open Graph et Twitter Card`);
+      const ldAttendu = chemin === "/" ? /Organization.*WebSite.*SoftwareApplication.*FAQPage/ : chemin === "/mentions-legales" ? /^$/ : /Service,FAQPage,BreadcrumbList/;
+      ok(ldAttendu.test(m.ld) && !/aggregateRating|offers|INVALIDE/.test(m.ld), `${chemin} : JSON-LD ${m.ld || "(aucun)"}`);
+      m.hrefs.forEach((h) => liens.add(h.startsWith("#") ? chemin + h : h));
+      if (SERVICES.includes(chemin)) {
+        const vers = m.hrefs.filter((h) => SERVICES.includes(h) && h !== chemin);
+        ok(new Set(vers).size >= 2 && m.hrefs.includes("/"), `${chemin} : liens vers d'autres services et l'accueil`);
+      }
+    }
+    await page.goto(URL + "/", { waitUntil: "load" });
+    const depuisAccueil = await page.$$eval("a[href]", (a) => a.map((x) => x.getAttribute("href")));
+    ok(SERVICES.every((s) => depuisAccueil.includes(s)), "l'accueil relie toutes les pages de services");
+    const ld = await page.$eval('script[type="application/ld+json"]', (s) => JSON.parse(s.textContent)["@graph"]);
+    const org = ld.find((g) => g["@type"] === "Organization");
+    const app = ld.find((g) => g["@type"] === "SoftwareApplication");
+    ok(org.logo && org.email && org.url === "https://beabop.fr/" && app.applicationCategory === "BusinessApplication" && app.operatingSystem === "Web", "JSON-LD accueil : logo, e-mail, BusinessApplication, Web");
+    // Liens internes et ancres
+    const internes = [...liens].filter((h) => h.startsWith("/") || h.startsWith("#"));
+    const casses = [];
+    for (const h of internes) {
+      const [chemin, ancre] = h.split("#");
+      const r = await fetch(URL + (chemin || "/"));
+      if (r.status !== 200) { casses.push(`${h} (${r.status})`); continue; }
+      if (ancre && !(await r.text()).includes(`id="${ancre}"`)) casses.push(`${h} (ancre)`);
+    }
+    ok(casses.length === 0, `${internes.length} liens internes sans erreur ${casses.slice(0, 5).join(" ")}`);
+    const app2 = [...liens].filter((h) => h.startsWith("https://app.beabop.fr")).sort();
+    ok(JSON.stringify(app2) === JSON.stringify(["https://app.beabop.fr/conditions", "https://app.beabop.fr/confidentialite", "https://app.beabop.fr/connexion", "https://app.beabop.fr/creer-un-compte"]), `liens vers l'appli : ${app2.join(" ")}`);
+    // robots, sitemap, llms
+    const robots = await (await fetch(URL + "/robots.txt")).text();
+    ok(/Allow: \//.test(robots) && /Disallow: \/leads/.test(robots) && /Disallow: \/merci/.test(robots) && /Sitemap: https:\/\/beabop\.fr\/sitemap\.xml/.test(robots) && !/GPTBot|ClaudeBot|PerplexityBot|Google-Extended/.test(robots), "robots.txt : tout permis sauf /leads et /merci, robots d'IA non bloqués");
+    const plan = await (await fetch(URL + "/sitemap.xml")).text();
+    ok(SERVICES.every((s) => plan.includes(`https://beabop.fr${s}<`)) && plan.includes("https://beabop.fr/mentions-legales") && !/leads|merci/.test(plan), "sitemap : accueil, services, mentions ; ni /leads ni /merci");
+    const llms = await (await fetch(URL + "/llms.txt")).text();
+    ok(/^# Beabop\n\n> /.test(llms) && SERVICES.every((s) => llms.includes(`(https://beabop.fr${s})`)), "llms.txt au format llmstxt.org, avec chaque service");
+    ok((await fetch(URL + "/llms-full.txt")).status === 200, "llms-full.txt");
+    // /merci et 404
+    await page.goto(URL + "/merci");
+    ok(/noindex/.test(await page.$eval('meta[name="robots"]', (m) => m.content)), "/merci en noindex");
+    const r404 = await page.goto(URL + "/page-inexistante");
+    ok(r404.status() === 404 && (await page.$$eval("main a[href]", (a) => a.filter((x) => x.getAttribute("href").startsWith("/") && x.getAttribute("href").length > 1).length)) >= 11, "404 utile : accueil et liens vers les services");
     await page.close();
   }
 

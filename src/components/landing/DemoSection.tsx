@@ -1,6 +1,9 @@
 import { Check } from "lucide-react";
 import { t } from "@/lib/contenu";
-import { DemoForm } from "./DemoForm";
+import { appLiens, config } from "@content/config";
+import { formulaires } from "@content/formulaires";
+import { Formulaire } from "@/components/formulaires/Formulaire";
+import { Button } from "@/components/ui/button";
 import { Section } from "./Section";
 
 const d = t.demo;
@@ -9,8 +12,8 @@ const d = t.demo;
 export function DemoSection() {
   return (
     <Section id="demo" fond="H">
-      <div className="grille items-center gap-y-10">
-        <div className="col-span-4 md:col-span-8 xl:col-span-6">
+      <div className="grille items-start gap-y-10">
+        <div className="col-span-4 md:col-span-8 xl:col-span-4">
           <h2 id="demo-titre" className="max-w-[14ch] text-display text-white">
             {d.titre}
           </h2>
@@ -23,11 +26,24 @@ export function DemoSection() {
               </li>
             ))}
           </ul>
+          {config.urlAppli ? (
+            <div className="mt-10 border-t border-white/25 pt-8">
+              <p className="text-label text-white">{d.compte.titre}</p>
+              <Button asChild size="lg" variant="inverse" className="mt-4">
+                <a href={appLiens.creerCompte}>{t.nav.creerCompte}</a>
+              </Button>
+              <p className="mt-3 text-meta text-on-brand-2">{t.nav.creerCompteAppui}</p>
+              <p className="mt-2 text-meta text-on-brand-2">
+                {d.compte.deja}{" "}
+                <a href={appLiens.connexion} className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-[3px]">
+                  {t.nav.seConnecter}
+                </a>
+              </p>
+            </div>
+          ) : null}
         </div>
-        <div className="col-span-4 md:col-span-8 xl:col-span-5 xl:col-start-8">
-          <div className="max-w-[28rem] md:mx-0 xl:ml-auto">
-            <DemoForm />
-          </div>
+        <div className="col-span-4 md:col-span-8 xl:col-span-7 xl:col-start-6">
+          <Formulaire def={formulaires.demo} colonnes={2} />
         </div>
       </div>
     </Section>

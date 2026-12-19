@@ -4,7 +4,7 @@ import type { Capture } from "@content/types";
 import { captureExiste } from "@/lib/captures";
 import { teintes } from "@/lib/teintes";
 import { cn } from "@/lib/utils";
-import { Appareils } from "./DeviceFrame";
+import { Appareils, BrowserFrame, PhoneFrame } from "./DeviceFrame";
 import { Icon } from "./Icon";
 
 /**
@@ -58,4 +58,17 @@ export function CaptureAttendue({
   const tel = captureExiste(telephone.src);
   if (nav && tel) return <Appareils navigateur={navigateur} telephone={telephone} navigateurSizes={navigateurSizes} />;
   return <>{remplacant}</>;
+}
+
+/** Une seule capture (PC ou téléphone selon son nom), ou le panneau du module tant qu'elle n'est pas livrée. */
+export function CaptureSeule({ capture, panneau, sizes }: { capture: Capture; panneau: PanneauModule; sizes?: string }) {
+  const mobile = capture.src.includes("-mobile");
+  if (captureExiste(capture.src)) {
+    return mobile ? (
+      <PhoneFrame capture={capture} sizes="260px" className="mx-auto w-[260px]" />
+    ) : (
+      <BrowserFrame capture={capture} sizes={sizes ?? "(min-width: 1280px) 620px, (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)"} />
+    );
+  }
+  return <Panneau panneau={panneau} format={mobile ? "telephone" : "navigateur"} className={mobile ? "mx-auto w-[260px]" : undefined} />;
 }

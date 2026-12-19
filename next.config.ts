@@ -1,12 +1,4 @@
 import type { NextConfig } from "next";
-import { config } from "./content/config";
-
-if (!config.formEndpoint && !config.emailContact) {
-  console.warn(
-    "\n[landing] Formulaires non branchés : ni NEXT_PUBLIC_FORM_ENDPOINT ni config.emailContact. " +
-      "Les visiteurs verront « L'envoi n'est pas encore branché. »\n",
-  );
-}
 
 // Export statique : aucun back, aucune route d'API. Images optimisées à la construction
 // (WebP et tailles) par next-image-export-optimizer.
