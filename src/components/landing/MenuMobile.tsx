@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { ArrowRight, X } from "lucide-react";
-import { config } from "@content/config";
+import { appLiens, config } from "@content/config";
 import { t } from "@/lib/contenu";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
@@ -78,8 +78,8 @@ export function MenuMobile({
           {n.liens.map((l) => (
             <li key={l.href} className="border-b border-line">
               <a
-                href={`${prefixe}${l.href}`}
-                onClick={(e) => allerA(e, l.href)}
+                href={l.href.startsWith("#") ? `${prefixe}${l.href}` : l.href}
+                onClick={l.href.startsWith("#") ? (e) => allerA(e, l.href) : undefined}
                 className="flex h-14 items-center text-xl font-semibold text-ink hover:bg-surface-2"
               >
                 {l.label}
@@ -88,13 +88,21 @@ export function MenuMobile({
           ))}
           {config.urlAppli ? (
             <li className="border-b border-line">
-              <a href={config.urlAppli} className="flex h-14 items-center text-xl font-semibold text-ink hover:bg-surface-2">
+              <a href={appLiens.connexion} className="flex h-14 items-center text-xl font-semibold text-ink hover:bg-surface-2">
                 {n.seConnecter}
               </a>
             </li>
           ) : null}
         </ul>
       </nav>
+      {config.urlAppli ? (
+        <div className="shrink-0 pb-3">
+          <Button asChild variant="outline" className="w-full">
+            <a href={appLiens.creerCompte}>{n.creerCompte}</a>
+          </Button>
+          <p className="mt-2 text-center text-meta text-ink-2">{n.creerCompteAppui}</p>
+        </div>
+      ) : null}
       <Button asChild className="w-full shrink-0">
         <a href={lienDemo} onClick={(e) => allerA(e, "#demo")}>
           {n.demo}

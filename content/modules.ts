@@ -1,7 +1,7 @@
 import { assistantsExternes } from "./config";
 import type { Etat, Fonction, Module } from "./types";
 
-// Les 15 modules et leurs fonctions (§ 7). Quand une fonction est livrée, passer son état à "v1".
+// Les modules et leurs fonctions (§ 7). Quand une fonction est livrée, passer son état à "v1".
 const v1 = (texte: string): Fonction => ({ texte, etat: "v1" });
 const bientot = (texte: string): Fonction => ({ texte, etat: "bientot" });
 
@@ -33,6 +33,20 @@ export const modules: Module[] = [
     ],
   },
   {
+    id: "emails",
+    groupe: "Recevoir les demandes",
+    icone: "inbox",
+    teinte: "ciel",
+    nom: "E-mails reçus",
+    benefice: "Vos e-mails clients sont classés et chacun arrive avec l'action à faire ; vous validez.",
+    fonctions: [
+      v1("Une adresse de transfert par entreprise : vous y transférez vos e-mails."),
+      v1("L'IA classe chaque e-mail : nouvelle demande, client connu, devis fournisseur, réclamation."),
+      v1("Une action proposée pour chacun : créer l'affaire, ajouter une note, ouvrir un SAV, préparer une réponse."),
+      v1("Rien n'est créé ni envoyé sans votre validation."),
+    ],
+  },
+  {
     id: "affaires",
     groupe: "Recevoir les demandes",
     icone: "square-kanban",
@@ -41,7 +55,9 @@ export const modules: Module[] = [
     benefice: "Aucune demande oubliée, et chaque matin vous savez qui rappeler, qui relancer et où poser.",
     fonctions: [
       v1("Deux tableaux lisibles sur téléphone : Ventes (Nouvelle demande, Contacté, Visite technique, Devis envoyé) et Chantiers (À commander, Pose prévue, Réceptionné, Soldé)."),
-      v1("« À faire » à l'ouverture : demandes à rappeler, visites du jour, devis à relancer à J+7, poses de demain."),
+      v1("« À faire » à l'ouverture : demandes à rappeler, visites du jour, devis à relancer, poses de demain."),
+      v1("Glisser-déposer d'une étape à l'autre sur l'ordinateur."),
+      v1("Point du matin : un e-mail à 7 h avec les rappels du jour, les poses de la semaine, les devis à relancer et les SAV ouverts."),
       v1("Un tapotement pour noter le résultat d'un appel : « Joint », « Pas de réponse », « A rappelé »."),
       v1("Fiche de l'affaire : client, adresse, métier, photos, documents, historique, détail et métrage écrit ou dicté."),
       v1("Motif obligatoire quand une affaire est perdue, pour savoir pourquoi vous perdez."),
@@ -66,7 +82,9 @@ export const modules: Module[] = [
       v1("Totaux au centime, mentions obligatoires (assurance décennale, médiateur), formulaire de rétractation joint, franchise en base gérée."),
       v1("« Mes articles » : tapez « fen », votre fenêtre PVC 2 vantaux arrive avec son prix et sa TVA."),
       v1("PDF à votre logo et à votre couleur, envoyé par e-mail après « Vérifier avant d'envoyer »."),
+      v1("Page client : le client lit le devis en ligne et l'accepte."),
       v1("« Marquer accepté » : l'affaire passe seule en Chantiers."),
+      v1("Produits de vos fournisseurs ajoutés au devis avec le prix de vente calculé."),
       v1("Version 2 ou deuxième devis (bon, mieux, premium) sur la même affaire."),
       v1("Devis brouillon préparé par l'assistant à partir de votre description : vos articles avec leur prix, ou des lignes « À chiffrer ». Il ne choisit jamais la TVA ; vous vérifiez et vous envoyez."),
       bientot("Photo d'un devis fournisseur : l'IA propose les lignes, vous les validez une à une."),
@@ -97,6 +115,21 @@ export const modules: Module[] = [
     ],
   },
   {
+    id: "fournisseurs",
+    groupe: "Vendre",
+    icone: "tags",
+    teinte: "menthe",
+    nom: "Catalogues fournisseurs",
+    benefice: "Le tarif de vos fournisseurs dans vos devis, toujours à jour, avec votre marge.",
+    fonctions: [
+      v1("Page « Fournisseurs » : recherche d'un produit dans le catalogue de vos fournisseurs."),
+      v1("Configuration : cotes et options, prix d'achat et prix de vente calculé avec votre coefficient."),
+      v1("Ajout direct au devis. Le client ne voit jamais le prix d'achat, la remise ni le nom du fournisseur."),
+      v1("L'assistant compare un produit chez plusieurs fournisseurs."),
+      v1("Côté fournisseur : tarif PDF ou Excel lu par l'IA, points à vérifier, publication, invitation des pros avec leur remise, statistiques d'usage."),
+    ],
+  },
+  {
     id: "relances",
     groupe: "Vendre",
     icone: "message-square-text",
@@ -104,11 +137,11 @@ export const modules: Module[] = [
     nom: "Relances et SMS",
     benefice: "Les relances se font sans que vous y pensiez, et toujours avec vos mots validés une fois.",
     fonctions: [
-      v1("« Relancer » à J+7 dans « À faire » pour chaque devis envoyé."),
+      v1("Relance des devis préparée au bout de 7 jours sans réponse (délai réglable) : personnalisée, vous la relisez et l'envoyez en deux gestes."),
+      v1("Le client peut demander à ne plus être relancé."),
       v1("Accusé de réception par e-mail à chaque nouvelle demande : « Je vous rappelle dans la journée »."),
       v1("Demandes d'avis et rappels par e-mail ou SMS."),
       v1("Chaque message automatique part d'un modèle que vous avez validé une fois ; le client peut se désinscrire en un tapotement."),
-      bientot("Relance automatique des devis par e-mail."),
       bientot("Accusé de réception par SMS."),
       bientot("Alerte « devis ouvert par le client »."),
     ],
@@ -219,7 +252,7 @@ export const modules: Module[] = [
       v1("« Ce qui revient » : les SAV comptés par produit, par fournisseur et par poseur, pour le dirigeant."),
       v1("Alerte par e-mail à chaque déclaration."),
       bientot("Contrats d'entretien de pompe à chaleur : date anniversaire, rappel, visite."),
-      bientot("Adresse e-mail dédiée : l'e-mail du client devient un SAV, pièces jointes comprises."),
+      v1("Réclamation reçue par e-mail : « E-mails reçus » propose d'ouvrir le SAV, vous validez."),
       bientot("Messages de suivi au client (« Passage prévu jeudi »), validés à chaque envoi."),
       bientot("QR propre à chaque chantier, imprimé sur le PV."),
     ],
@@ -260,6 +293,7 @@ export const modules: Module[] = [
       v1(`Relié à ${assistantsExternes} grâce au protocole MCP : le dirigeant active les connexions, chacun relie son compte et peut couper la liaison.`),
       v1("Il lit vos « À faire », affaires, devis, articles, demandes d'avis, planning, chantiers et SAV, et répond avec vos chiffres."),
       v1("Il prépare des brouillons, que vous confirmez : une demande, une note, un devis sans prix inventé ni TVA choisie, un SAV."),
+      v1("Il compare les prix d'un produit chez vos fournisseurs."),
       v1("Rien ne part chez un client : pour envoyer, vous ouvrez l'appli et vous validez."),
       v1("Il ne voit que ce que votre rôle permet, et rien d'un module que vous n'avez pas pris."),
       v1("Écran « Ce que l'IA peut faire » : ses outils, module par module, et comment relier votre IA."),

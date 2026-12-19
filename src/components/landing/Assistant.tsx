@@ -1,5 +1,6 @@
 import { Info, MessageSquare, Sparkles } from "lucide-react";
 import { t } from "@/lib/contenu";
+import { LienService } from "./LienService";
 import { captureExiste } from "@/lib/captures";
 import { cn } from "@/lib/utils";
 import { Appareils } from "./DeviceFrame";
@@ -124,6 +125,7 @@ export function Assistant() {
             <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
             {a.ouTrouver}
           </p>
+          <LienService href="/assistant-ia-artisan" className="mt-4">{t.liens.assistant}</LienService>
         </div>
         <div className={cn("col-span-4 md:col-span-8 xl:col-span-6 xl:col-start-7 xl:row-span-2 xl:row-start-1 xl:self-center")}>
           {visuel}

@@ -1,4 +1,5 @@
 import { ArrowRight, ShieldCheck } from "lucide-react";
+import { appLiens } from "@content/config";
 import { t } from "@/lib/contenu";
 import { Button } from "@/components/ui/button";
 import { TableauAnime } from "./animations/TableauAnime";
@@ -37,11 +38,11 @@ export function Hero() {
               </a>
             </Button>
             <Button asChild size="lg" variant="contour-clair">
-              <a href="#parcours">{h.boutonSecondaire}</a>
+              <a href={appLiens.creerCompte}>{h.boutonSecondaire}</a>
             </Button>
           </div>
           <p className="entree-texte mt-4 text-meta text-on-brand-2" style={i(4)}>
-            {h.appui}
+            {h.appuiCompte}
           </p>
         </div>
         <div className="entree-visuel col-span-4 pb-12 md:col-span-8 md:pb-0 xl:col-span-7" style={i(0)}>

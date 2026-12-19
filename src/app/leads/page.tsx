@@ -3,7 +3,8 @@ import { ArrowRight, Check } from "lucide-react";
 import { tl } from "@/lib/contenu-leads";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { DemoForm } from "@/components/landing/DemoForm";
+import { formulaires } from "@content/formulaires";
+import { Formulaire } from "@/components/formulaires/Formulaire";
 import { Icon } from "@/components/landing/Icon";
 import { Section } from "@/components/landing/Section";
 import { SiteAnime } from "@/components/landing/animations/SiteAnime";
@@ -182,7 +183,7 @@ export default function Page() {
             </div>
             <div className="col-span-4 md:col-span-8 xl:col-span-5 xl:col-start-8">
               <div className="max-w-[28rem] xl:ml-auto">
-                <DemoForm variante="leads" textes={tl.rappel.formulaire} />
+                <Formulaire def={formulaires.leads} />
               </div>
             </div>
           </div>

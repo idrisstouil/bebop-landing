@@ -6,11 +6,6 @@ import type { Faq, IconName } from "./types";
 // aucun score ni SMS automatique : le tri est fait par l'équipe, au formulaire et au téléphone.
 
 const nom = config.nom;
-const editeurNom = config.editeur.raisonSociale ?? nom;
-
-const mentionRgpd = config.emailContact
-  ? `${editeurNom} utilise ces informations seulement pour vous rappeler au sujet de l'offre ${nom} Leads. Elles sont gardées 3 ans au plus après notre dernier échange. Vous pouvez les consulter, les corriger ou les faire effacer en écrivant à ${config.emailContact}. En savoir plus :`
-  : `${editeurNom} utilise ces informations seulement pour vous rappeler au sujet de l'offre ${nom} Leads. Elles sont gardées 3 ans au plus après notre dernier échange. Vous pouvez les consulter, les corriger ou les faire effacer en nous écrivant depuis la page Confidentialité. En savoir plus :`;
 
 export const leads = {
   meta: {
@@ -81,25 +76,6 @@ export const leads = {
   rappel: {
     titre: "On vous rappelle.",
     lead: "Un appel de découverte, sans engagement : vos produits, votre zone, ce que vous voulez comme chantiers.",
-    formulaire: {
-      titre: "Être rappelé",
-      nom: "Votre nom",
-      entreprise: "Votre entreprise",
-      telephone: "Téléphone",
-      metier: "Votre métier",
-      zone: "Votre zone d'intervention",
-      zoneExemple: "Par exemple : Montpellier et 30 km autour",
-      message: "Un message",
-      facultatif: "facultatif",
-      metierVide: "Choisir un métier",
-      piege: "Ne pas remplir ce champ",
-      bouton: "Être rappelé",
-      mentionRgpd,
-      lienConfidentialite: "Confidentialité",
-      succesTitre: "Merci, c'est noté.",
-      succesTexte: "Nous vous rappelons pour l'appel de découverte.",
-      objetMail: `Demande ${nom} Leads`,
-    },
   },
 
   footer: {

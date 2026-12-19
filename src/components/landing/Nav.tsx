@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Menu } from "lucide-react";
-import { config } from "@content/config";
+import { appLiens, config } from "@content/config";
 import { t } from "@/lib/contenu";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -25,7 +25,7 @@ export function Nav({ accueil = true }: { accueil?: boolean }) {
   // Lien actif : la section visible sous la barre.
   useEffect(() => {
     if (!accueil) return;
-    const ids = n.liens.map((l) => l.href.slice(1));
+    const ids = n.liens.filter((l) => l.href.startsWith("#")).map((l) => l.href.slice(1));
     const sections = ids.map((id) => document.getElementById(id)).filter((s): s is HTMLElement => !!s);
     const visibles = new Map<string, boolean>();
     const obs = new IntersectionObserver(
@@ -61,10 +61,10 @@ export function Nav({ accueil = true }: { accueil?: boolean }) {
               return (
                 <li key={l.href}>
                   <a
-                    href={`${prefixe}${l.href}`}
+                    href={l.href.startsWith("#") ? `${prefixe}${l.href}` : l.href}
                     aria-current={estActif ? "true" : undefined}
                     className={cn(
-                      "flex h-11 items-center px-3 text-base font-semibold underline-offset-[6px] transition-colors duration-150 hover:underline",
+                      "flex h-11 items-center px-3 text-base font-semibold whitespace-nowrap underline-offset-[6px] transition-colors duration-150 hover:underline",
                       estActif ? "font-bold text-brand-text underline decoration-2" : "text-ink decoration-1",
                     )}
                   >
@@ -78,9 +78,14 @@ export function Nav({ accueil = true }: { accueil?: boolean }) {
 
         <div className="flex items-center gap-2">
           {config.urlAppli ? (
-            <Button asChild variant="ghost" className="hidden md:inline-flex">
-              <a href={config.urlAppli}>{n.seConnecter}</a>
-            </Button>
+            <>
+              <Button asChild variant="ghost" className="hidden px-3 md:inline-flex">
+                <a href={appLiens.connexion}>{n.seConnecter}</a>
+              </Button>
+              <Button asChild size="sm" variant="outline" className="hidden md:inline-flex">
+                <a href={appLiens.creerCompte}>{n.creerCompte}</a>
+              </Button>
+            </>
           ) : null}
           <Button asChild size="sm">
             <a href={lienDemo}>

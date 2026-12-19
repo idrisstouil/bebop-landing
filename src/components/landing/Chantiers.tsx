@@ -2,6 +2,7 @@ import ExportedImage from "next-image-export-optimizer";
 import { Camera, Sun } from "lucide-react";
 import { config } from "@content/config";
 import { t } from "@/lib/contenu";
+import { LienService } from "./LienService";
 import { captureExiste } from "@/lib/captures";
 import { Appareils, PhoneFrame } from "./DeviceFrame";
 import { CarreFait } from "./Faits";
@@ -55,6 +56,7 @@ export function Chantiers() {
             <Sun aria-hidden className="mt-0.5 size-4 shrink-0" />
             {s.terrain}
           </p>
+          <LienService href="/suivi-chantier" className="mt-4">{t.liens.chantier}</LienService>
           <Scene texte={s.scene} className="mt-6 xl:hidden" />
         </div>
         <div className="col-span-4 md:col-span-8 xl:col-span-6 xl:col-start-1 xl:row-start-1">{visuel}</div>

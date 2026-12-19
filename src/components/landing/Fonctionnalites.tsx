@@ -3,6 +3,7 @@ import { t } from "@/lib/contenu";
 import { Bientot } from "./Bientot";
 import { Appareils, PhoneFrame } from "./DeviceFrame";
 import { FeatureRow } from "./FeatureRow";
+import { LienService } from "./LienService";
 import { Scene } from "./Scene";
 import { Section } from "./Section";
 
@@ -21,6 +22,7 @@ export function Affaires() {
       lead={a.lead}
       faits={a.faits}
       scene={a.scene}
+      apres={<LienService href="/crm-artisan" className="mt-6">{t.liens.crm}</LienService>}
       visuel={<Appareils navigateur={a.navigateur} telephone={a.telephone} navigateurSizes={SIZES_RANGEE} />}
     />
   );
@@ -40,6 +42,12 @@ export function Devis() {
       faits={d.faits}
       aVenir={d.aVenir}
       scene={d.scene}
+      apres={
+        <div className="mt-6 flex flex-col">
+          <LienService href="/logiciel-devis-artisan">{t.liens.devis}</LienService>
+          <LienService href="/relance-devis">{t.liens.relance}</LienService>
+        </div>
+      }
       visuel={<Appareils navigateur={d.navigateur} telephone={d.telephone} navigateurSizes={SIZES_RANGEE} />}
     />
   );
@@ -59,9 +67,12 @@ export function Avis() {
       aVenir={a.aVenir}
       scene={a.scene}
       apres={
-        <div className="mt-8 xl:hidden">
-          <Regle />
-        </div>
+        <>
+          <LienService href="/avis-google-artisan" className="mt-6">{t.liens.avis}</LienService>
+          <div className="mt-8 xl:hidden">
+            <Regle />
+          </div>
+        </>
       }
       visuel={
         <div className="flex flex-col gap-8">
@@ -140,6 +151,7 @@ export function Showroom() {
             {s.simulateur.texte}
             <Bientot etat={s.simulateur.etat} />
           </p>
+          <LienService href="/showroom-ia">{t.liens.showroom}</LienService>
         </div>
         <Scene texte={s.scene} />
       </div>

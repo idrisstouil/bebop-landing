@@ -1,4 +1,5 @@
 import { t } from "@/lib/contenu";
+import { LienService } from "./LienService";
 import { CaptureAttendue, Panneau } from "./CaptureAttendue";
 import { FeatureRow } from "./FeatureRow";
 
@@ -24,6 +25,7 @@ export function Sav() {
       faits={s.faits}
       aVenir={s.aVenir}
       scene={s.scene}
+      apres={<LienService href="/sav-artisan" className="mt-6">{t.liens.sav}</LienService>}
       visuel={
         <CaptureAttendue
           navigateur={s.navigateur}
